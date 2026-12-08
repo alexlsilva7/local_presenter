@@ -1,0 +1,2836 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0D1229">
+  <title>Apresentaqui · Controle Remoto</title>
+  <style>
+    :root {
+      --background: #0D1229;
+      --accent: #57F1F4;
+      --muted: #AEBADD;
+      --surface: #171d36;
+      --surface-hover: #1f2747;
+      --border: #232c4f;
+      --text: #ffffff;
+      --laser: #F32F45;
+    }
+    [data-theme="indigoCyan"] {
+      --background: #0D1229;
+      --accent: #57F1F4;
+      --muted: #AEBADD;
+      --surface: #171d36;
+      --surface-hover: #1f2747;
+      --border: #232c4f;
+      --text: #ffffff;
+    }
+    [data-theme="graphiteLime"] {
+      --background: #151819;
+      --accent: #D2FF4B;
+      --muted: #B5C1B9;
+      --surface: #222627;
+      --surface-hover: #2d3334;
+      --border: #32383a;
+      --text: #ffffff;
+    }
+    [data-theme="violetPink"] {
+      --background: #181126;
+      --accent: #FF8FDD;
+      --muted: #CCB9DF;
+      --surface: #261c3b;
+      --surface-hover: #33264f;
+      --border: #3a2b57;
+      --text: #ffffff;
+    }
+    [data-theme="steelOrange"] {
+      --background: #10191F;
+      --accent: #FF8A52;
+      --muted: #B2C4CF;
+      --surface: #1a252d;
+      --surface-hover: #23323d;
+      --border: #293844;
+      --text: #ffffff;
+    }
+    [data-theme="cobaltApricot"] {
+      --background: #141B35;
+      --accent: #FFD3A1;
+      --muted: #B9C4DC;
+      --surface: #1d274c;
+      --surface-hover: #263363;
+      --border: #2b3a6d;
+      --text: #ffffff;
+    }
+    [data-theme="plumLavender"] {
+      --background: #261A32;
+      --accent: #EDC8FF;
+      --muted: #CFC0DA;
+      --surface: #352545;
+      --surface-hover: #46315c;
+      --border: #4d3861;
+      --text: #ffffff;
+    }
+    [data-theme="terracottaHoney"] {
+      --background: #2D1D17;
+      --accent: #FFDF9C;
+      --muted: #D6C2B8;
+      --surface: #3c271f;
+      --surface-hover: #4f342a;
+      --border: #543a31;
+      --text: #ffffff;
+    }
+    [data-theme="greenLime"] {
+      --background: #111D18;
+      --accent: #D9EDAB;
+      --muted: #B4C4BA;
+      --surface: #1a2b23;
+      --surface-hover: #233a30;
+      --border: #2b3f35;
+      --text: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+
+    body {
+      background: var(--background);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    main {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+      color: inherit;
+      background: transparent;
+      touch-action: manipulation;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+    button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    button:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    /* Header & Stage Context */
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+    }
+    .brand svg {
+      width: 22px;
+      height: 22px;
+      fill: var(--accent);
+      flex-shrink: 0;
+    }
+    .header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 34px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 650;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .btn-chip:hover:not(:disabled) {
+      background: var(--surface-hover);
+    }
+    .btn-chip svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .btn-chip-accent {
+      border-color: rgba(255, 255, 255, 0.22);
+      color: var(--accent);
+    }
+    .btn-chip-icon {
+      justify-content: center;
+      width: 44px;
+      min-height: 44px;
+      padding: 0;
+    }
+    .btn-chip-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+    .btn-chip-icon[aria-pressed="true"] {
+      color: var(--accent);
+    }
+
+    /* Top Stage Bar: Clock + Stopwatch + Status Pill */
+    .stage-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 5px 8px;
+    }
+    .stage-timers {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .stage-clock {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      padding-right: 6px;
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .stage-clock svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .stopwatch-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 2px 4px;
+    }
+    .stopwatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      min-height: 26px;
+    }
+    .stopwatch-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .stopwatch-btn[aria-pressed="false"] {
+      color: var(--muted);
+    }
+    .stopwatch-btn svg {
+      width: 12px;
+      height: 12px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+    .stopwatch-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      color: var(--muted);
+    }
+    .stopwatch-reset-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+    .stopwatch-reset-btn svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Status Pill */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      white-space: nowrap;
+      margin-left: auto;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fbbf24;
+      box-shadow: 0 0 6px rgba(251, 191, 36, 0.5);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .status-connected .status-dot {
+      background: #4ade80;
+      box-shadow: 0 0 6px rgba(74, 222, 128, 0.6);
+    }
+    .status-disconnected .status-dot,
+    .status-reconnecting .status-dot {
+      background: #fbbf24;
+      box-shadow: 0 0 6px rgba(251, 191, 36, 0.6);
+    }
+    .status-unauthorized .status-dot {
+      background: #f87171;
+      box-shadow: 0 0 6px rgba(248, 113, 113, 0.6);
+    }
+
+    .header-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 24px;
+    }
+    #title {
+      font-size: 13px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+    .position-btn {
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--text);
+      white-space: nowrap;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid transparent;
+    }
+    .position-btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--border);
+    }
+    .position-btn:disabled {
+      opacity: 0.9;
+      cursor: default;
+    }
+    .position-btn:empty {
+      display: none;
+    }
+
+    /* Preview Box + Swipe + Laser Touchpad */
+    .preview-card {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      touch-action: pan-y;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .preview-card.laser-active {
+      touch-action: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12), 0 6px 20px rgba(0, 0, 0, 0.4);
+      cursor: crosshair;
+    }
+    .preview-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      will-change: transform, opacity;
+    }
+    .preview-stage.swipe-reset {
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .preview-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+    .preview-card img.loading {
+      opacity: 0.6;
+      transition: opacity 160ms ease;
+    }
+    .preview-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px;
+      text-align: center;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .preview-state svg {
+      width: 40px;
+      height: 40px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.85;
+    }
+    .preview-state span {
+      font-size: 14px;
+      font-weight: 550;
+      letter-spacing: -0.2px;
+    }
+
+    /* Laser Overlay Badge & Local Dot */
+    .laser-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .laser-badge-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 650;
+      background: rgba(13, 18, 41, 0.84);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+    }
+    .laser-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--laser);
+      box-shadow: 0 0 6px var(--laser);
+    }
+    .laser-trace-btn {
+      pointer-events: auto;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 650;
+      background: rgba(13, 18, 41, 0.88);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(6px);
+      min-height: 28px;
+    }
+    .laser-trace-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--background);
+      border-color: var(--accent);
+    }
+    .laser-dot {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, #ffffff 0%, var(--laser) 45%, transparent 72%);
+      box-shadow: 0 0 12px 3px var(--laser);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Next Slide Thumbnail Card */
+    .next-card {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+    .next-card:hover:not(:disabled) {
+      background: var(--surface-hover);
+    }
+    .next-card:disabled {
+      opacity: 0.72;
+    }
+    .next-thumb-box {
+      width: 88px;
+      aspect-ratio: 16 / 9;
+      flex-shrink: 0;
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    .next-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .next-thumb-placeholder {
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+    }
+    .next-thumb-placeholder svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .next-meta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .next-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+    }
+    .next-label {
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .next-title {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .next-chevron {
+      color: var(--muted);
+      font-size: 18px;
+      flex-shrink: 0;
+      padding-left: 4px;
+    }
+    .next-card:disabled .next-chevron {
+      display: none;
+    }
+
+    /* Presenter Notes */
+    .notes-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 112px;
+      overflow-y: auto;
+    }
+    .notes-card-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+    }
+    .notes-card-title svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+    .notes-card-content {
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: #f1f5f9;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Navigation Controls */
+    .nav-controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .btn-nav {
+      height: clamp(86px, 15vh, 136px);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 8px;
+    }
+    .btn-prev {
+      flex: 35;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #fff;
+    }
+    .btn-prev:hover:not(:disabled) {
+      background: var(--surface-hover);
+    }
+    .btn-next {
+      flex: 65;
+      background: var(--accent);
+      color: var(--background);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+    .btn-nav .nav-arrow {
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 300;
+    }
+    .btn-nav .nav-text {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+    .btn-next .nav-sub {
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.85;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 90%;
+    }
+
+    /* Bottom Toolbar (2x2 on mobile) */
+    .bottom-toolbar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .btn-tool {
+      min-height: 46px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+    }
+    .btn-tool:hover:not(:disabled) {
+      background: var(--surface-hover);
+    }
+    .btn-tool svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .btn-tool[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--background);
+      border-color: var(--accent);
+    }
+    .remote-section {
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    .remote-section summary { cursor: pointer; font-weight: 700; padding: 4px; }
+    .remote-section p { margin: 8px 0; color: var(--muted); font-size: 13px; }
+    .remote-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .remote-actions button, .remote-actions select, .remote-actions input {
+      min-height: 44px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--text);
+      background: var(--surface-hover);
+      font: inherit;
+    }
+    .remote-actions input { width: 76px; }
+    .activities-compact-label { display: none; }
+    #stopwatch-compact { display: none; }
+
+    /* End-of-deck flash feedback */
+    @keyframes flashEnd {
+      0% { box-shadow: inset 0 0 0 0 rgba(248, 113, 113, 0); }
+      35% { box-shadow: inset 0 0 0 4px #f87171, 0 0 18px rgba(248, 113, 113, 0.45); }
+      100% { box-shadow: inset 0 0 0 0 rgba(248, 113, 113, 0); }
+    }
+    .flash-end {
+      animation: flashEnd 0.45s ease;
+    }
+
+    /* Modo Passador (Fullscreen Blind Navigation) */
+    .passador-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: var(--background);
+      display: flex;
+      flex-direction: column;
+      padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      gap: 12px;
+    }
+    .passador-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 12px;
+      flex-wrap: wrap;
+    }
+    .passador-hud-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+    .passador-hud-meta .hud-clock {
+      color: var(--muted);
+    }
+    .passador-hud-meta .hud-stopwatch {
+      color: var(--accent);
+    }
+    .passador-hud-meta .hud-pos {
+      color: var(--text);
+    }
+    .passador-exit {
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .passador-exit:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .passador-zones {
+      flex: 1;
+      display: flex;
+      gap: 12px;
+      min-height: 0;
+    }
+    .passador-zone {
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+    .passador-prev {
+      flex: 36;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      color: var(--text);
+    }
+    .passador-prev:hover:not(:disabled) {
+      background: var(--surface-hover);
+    }
+    .passador-next {
+      flex: 64;
+      background: var(--accent);
+      color: var(--background);
+      border: 2px solid transparent;
+    }
+    .passador-next.is-end {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--accent);
+    }
+    .passador-zone .zone-arrow {
+      font-size: 56px;
+      line-height: 1;
+      font-weight: 300;
+    }
+    .passador-zone .zone-label {
+      font-size: 22px;
+      font-weight: 750;
+      letter-spacing: -0.3px;
+    }
+    .passador-zone .zone-sub {
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0.85;
+      max-width: 90%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Quick Slide Picker Modal / Bottom Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: 82dvh;
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .modal-close {
+      min-width: 36px;
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 650;
+    }
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+    .slides-list {
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .slide-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    .slide-item:hover:not(:disabled) {
+      background: var(--surface-hover);
+    }
+    .slide-item.active {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .slide-item-thumb-box {
+      width: 84px;
+      aspect-ratio: 16 / 9;
+      border-radius: 7px;
+      background: #000;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .slide-item-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .slide-item-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .slide-item-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .slide-item-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .slide-item-steps {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.07);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .slide-item-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 480px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+    @media (orientation: landscape) and (max-height: 500px) {
+      main {
+        max-width: 760px;
+        min-height: 0;
+        gap: 8px;
+      }
+      .btn-nav {
+        height: 76px;
+      }
+      .preview-card {
+        max-height: 155px;
+        width: auto;
+        margin: 0 auto;
+      }
+      .bottom-toolbar {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    @media (max-width: 380px) {
+      .header-top { flex-wrap: wrap; }
+      .header-actions .btn-chip:not(.btn-chip-icon) { padding-inline: 7px; }
+      .brand { font-size: 14px; }
+    }
+    .remote-expanded main {
+      max-width: 1000px;
+    }
+    .remote-expanded .preview-card {
+      width: 100%;
+      max-height: min(56dvh, 560px);
+    }
+    .rotate-hint {
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+    @media (orientation: landscape), (pointer: fine) {
+      .rotate-hint { display: none; }
+    }
+    @media (orientation: landscape) and (max-height: 600px) {
+      .remote-expanded main {
+        max-width: none;
+        height: 100dvh;
+        min-height: 0;
+        padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 126px;
+        grid-template-rows: 44px minmax(0, 1fr) auto;
+        gap: 6px;
+      }
+      .remote-expanded header,
+      .remote-expanded .header-top,
+      .remote-expanded .header-actions { display: contents; }
+      .remote-expanded .brand,
+      .remote-expanded .stage-bar,
+      .remote-expanded .header-info,
+      .remote-expanded #slides-btn,
+      .remote-expanded #passador-btn,
+      .remote-expanded .next-card,
+      .remote-expanded .notes-card { display: none; }
+      .remote-expanded .remote-section { display: none; }
+      .remote-expanded #activities {
+        display: block;
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: start;
+        align-self: stretch;
+        padding: 0;
+      }
+      .remote-expanded #activities summary {
+        display: flex;
+        align-items: center;
+        min-height: 42px;
+        padding: 0 10px;
+      }
+      .remote-expanded .activities-label { display: none; }
+      .remote-expanded .activities-compact-label { display: inline; }
+      .remote-expanded #stopwatch-compact {
+        display: block;
+        margin-bottom: 8px;
+      }
+      .remote-expanded #activities .activity-content {
+        position: fixed;
+        z-index: 20;
+        inset-block-start: max(56px, calc(env(safe-area-inset-top) + 50px));
+        inset-inline-end: max(6px, env(safe-area-inset-right));
+        width: min(400px, calc(100% - 12px));
+        max-height: calc(100dvh - max(62px, env(safe-area-inset-top) + 56px) - env(safe-area-inset-bottom));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--surface);
+      }
+      .remote-expanded.remote-whiteboard .nav-controls { display: none; }
+      .remote-expanded.remote-whiteboard #board-pages {
+        display: block;
+        grid-column: 2;
+        grid-row: 2;
+        align-self: start;
+        padding: 4px;
+      }
+      .remote-expanded #board-pages p { margin: 2px 0 4px; }
+      .remote-expanded #board-pages .remote-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+      }
+      .remote-expanded #board-pages button { padding: 2px; font-size: 11px; }
+      .remote-expanded #board-add { grid-column: 1 / -1; }
+      .remote-expanded #fullscreen-btn {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+      }
+      .remote-expanded .preview-card {
+        grid-column: 1;
+        grid-row: 1 / 4;
+        width: 100%;
+        height: 100%;
+        max-height: none;
+        aspect-ratio: auto;
+        margin: 0;
+      }
+      .remote-expanded .nav-controls {
+        grid-column: 2;
+        grid-row: 2;
+        flex-direction: column;
+        min-height: 0;
+        gap: 6px;
+      }
+      .remote-expanded .btn-nav {
+        height: auto;
+        min-height: 44px;
+        padding: 4px;
+      }
+      .remote-expanded .btn-nav .nav-arrow { font-size: 24px; }
+      .remote-expanded .btn-nav .nav-text { font-size: 12px; }
+      .remote-expanded .nav-sub { display: none; }
+      .remote-expanded .bottom-toolbar {
+        grid-column: 2;
+        grid-row: 3;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+      }
+      .remote-expanded .btn-tool {
+        min-width: 0;
+        min-height: 44px;
+        padding: 4px;
+        flex-direction: column;
+        gap: 2px;
+        font-size: 10px;
+      }
+      .remote-expanded .rotate-hint { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      button:active:not(:disabled) { transform: none; }
+      .preview-card img.loading { transition: none; }
+      .preview-stage.swipe-reset { transition: none; }
+      .flash-end { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="header-top">
+        <h1 class="brand">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M43 11a8 8 0 0 1 8 8v1.5h-5.5V19a2.5 2.5 0 0 0-2.5-2.5H16a2.5 2.5 0 0 0-2.5 2.5v14a2.5 2.5 0 0 0 2.5 2.5h.5V41H16a8 8 0 0 1-8-8V19a8 8 0 0 1 8-8Z"/>
+            <rect x="22" y="26" width="35" height="25" rx="6"/>
+          </svg>
+          Apresentaqui
+        </h1>
+        <div class="header-actions">
+          <button class="btn-chip" id="slides-btn" type="button" aria-label="Abrir lista de slides" title="Lista rápida de slides">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="7" y1="20" x2="17" y2="20"/></svg>
+            <span>Slides</span>
+          </button>
+          <button class="btn-chip btn-chip-accent" id="passador-btn" type="button" aria-label="Abrir modo passador em tela cheia" title="Modo passador (tela cheia)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            <span>Passador</span>
+          </button>
+          <button class="btn-chip btn-chip-icon" id="fullscreen-btn" type="button" aria-label="Tela cheia" aria-pressed="false" title="Entrar em tela cheia">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path id="fullscreen-enter-icon" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+              <path id="fullscreen-exit-icon" d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3" hidden/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="stage-bar" aria-label="Informações da aula e conexão">
+        <div class="stage-timers">
+          <span class="stage-clock" title="Hora atual">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <time id="clock">--:--</time>
+          </span>
+          <div class="stopwatch-group" aria-label="Cronômetro da aula">
+            <button class="stopwatch-btn" id="stopwatch-toggle" type="button" aria-pressed="false" aria-label="Iniciar ou pausar cronômetro" title="Toque para pausar ou retomar">
+              <svg id="stopwatch-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span id="stopwatch-time">00:00</span>
+            </button>
+            <button class="stopwatch-reset-btn" id="stopwatch-reset" type="button" aria-label="Zerar cronômetro" title="Zerar cronômetro">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="status-pill status-disconnected" id="status-pill" role="status">
+          <span class="status-dot"></span>
+          <span id="status-text">Conectando…</span>
+        </div>
+      </div>
+
+      <div class="header-info">
+        <span id="title"></span>
+        <button class="position-btn" id="position" type="button" aria-live="polite" aria-label="Abrir lista de slides" title="Toque para escolher um slide"></button>
+      </div>
+    </header>
+
+    <p class="rotate-hint" id="rotate-hint" hidden>Gire o celular para ampliar a prévia e usar o laser.</p>
+    <div class="preview-card" id="preview-card">
+      <div class="preview-stage" id="preview-stage">
+        <img id="preview" alt="Slide atual" hidden>
+        <div id="preview-placeholder" class="preview-state">
+          <svg id="preview-icon" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="6" x2="12" y2="12"/>
+            <line x1="12" y1="12" x2="16" y2="14"/>
+          </svg>
+          <span id="preview-message">Carregando…</span>
+        </div>
+        <div class="laser-dot" id="laser-dot" hidden></div>
+      </div>
+      <div class="laser-badge" id="laser-badge" hidden>
+        <span class="laser-badge-label">
+          <span class="laser-badge-dot"></span>
+          Laser ativo · arraste na prévia
+        </span>
+        <button class="laser-trace-btn" id="laser-trace-btn" type="button" aria-pressed="false" aria-label="Alternar rastro do laser">Rastro</button>
+      </div>
+    </div>
+
+    <button class="next-card" id="next-card" type="button" aria-label="Avançar para o próximo">
+      <div class="next-thumb-box">
+        <img id="next-preview" alt="Prévia do próximo slide" hidden>
+        <div class="next-thumb-placeholder" id="next-preview-placeholder">
+          <svg id="next-preview-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </div>
+      </div>
+      <div class="next-meta">
+        <span class="next-kicker">A seguir</span>
+        <span class="next-label" id="next-card-label">Aguardando…</span>
+        <span class="next-title" id="next-card-title"></span>
+      </div>
+      <span class="next-chevron" aria-hidden="true">›</span>
+    </button>
+
+    <div class="notes-card" id="notes-card" hidden>
+      <div class="notes-card-title">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+        Notas do apresentador
+      </div>
+      <div class="notes-card-content" id="notes-content"></div>
+    </div>
+
+    <section class="remote-section" id="board-pages" hidden aria-label="Páginas do quadro">
+      <p id="board-page-label"></p>
+      <div class="remote-actions">
+        <button type="button" id="board-previous" aria-label="Página anterior">Anterior</button>
+        <button type="button" id="board-next" aria-label="Próxima página">Próxima</button>
+        <button type="button" id="board-add">Adicionar página</button>
+      </div>
+    </section>
+    <details class="remote-section" id="activities">
+      <summary aria-label="Timer e enquete"><span class="activities-label">Timer e enquete</span><span class="activities-compact-label">Aula</span></summary>
+      <div class="activity-content">
+      <div id="stopwatch-compact" hidden>
+        <p id="stopwatch-compact-time"></p>
+        <div class="remote-actions">
+          <button type="button" id="stopwatch-compact-toggle">Pausar cronômetro</button>
+          <button type="button" id="stopwatch-compact-reset">Zerar cronômetro</button>
+        </div>
+      </div>
+      <div class="remote-actions">
+        <label for="stopwatch-goal">Meta da aula (min)</label>
+        <input id="stopwatch-goal" type="number" min="1" max="1440" placeholder="Sem meta">
+        <button type="button" id="stopwatch-goal-save">Salvar meta</button>
+      </div>
+      <p id="activity-timer-status" aria-live="polite"></p>
+      <div class="remote-actions" id="activity-timer-controls">
+        <label for="activity-minutes">Minutos</label>
+        <input id="activity-minutes" type="number" min="1" max="1440" value="5">
+        <button type="button" id="activity-start">Iniciar timer</button>
+        <button type="button" id="activity-pause">Pausar</button>
+        <button type="button" id="activity-add">+1 min</button>
+        <button type="button" id="activity-clear">Remover timer</button>
+      </div>
+      <p id="poll-status" aria-live="polite"></p>
+      <div class="remote-actions">
+        <label for="poll-preset">Enquete</label>
+        <select id="poll-preset">
+          <option value="yesNo">Sim / Não</option>
+          <option value="abcd">A / B / C / D</option>
+          <option value="pulse">Ritmo da aula</option>
+        </select>
+        <button type="button" id="poll-start">Abrir enquete</button>
+        <button type="button" id="poll-toggle">Encerrar votação</button>
+        <button type="button" id="poll-project">Projetar resultados</button>
+        <button type="button" id="poll-clear">Remover enquete</button>
+      </div>
+      </div>
+    </details>
+
+    <div class="nav-controls">
+      <button class="btn-nav btn-prev" id="previous" type="button" aria-label="Voltar" title="Voltar slide">
+        <span class="nav-arrow" aria-hidden="true">←</span>
+        <span class="nav-text">Anterior</span>
+      </button>
+      <button class="btn-nav btn-next" id="next" type="button" aria-label="Avançar" title="Avançar slide">
+        <span class="nav-arrow" aria-hidden="true">→</span>
+        <span class="nav-text">Próximo</span>
+        <span class="nav-sub" id="next-label"></span>
+      </button>
+    </div>
+
+    <div class="bottom-toolbar">
+      <button class="btn-tool" id="laser-btn" type="button" aria-pressed="false" title="Usar a prévia como apontador laser">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/></svg>
+        <span id="laser-label">Laser</span>
+      </button>
+      <button class="btn-tool" id="spotlight-btn" type="button" aria-pressed="false" title="Usar a prévia como holofote">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Holofote</span>
+      </button>
+      <button class="btn-tool" id="qr-btn" type="button" aria-pressed="false" title="Alternar QR Code dos alunos no telão (Shift+Q)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-3"/><path d="M14 20h7v-3"/></svg>
+        <span id="qr-label">QR no telão</span>
+      </button>
+      <button class="btn-tool" id="black" type="button" aria-pressed="false" title="Alternar tela preta">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span id="black-label">Tela preta</span>
+      </button>
+      <button class="btn-tool" id="whiteboard" type="button" aria-pressed="false" title="Alternar quadro branco">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+        <span id="whiteboard-label">Quadro branco</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Modo Passador Fullscreen Overlay -->
+  <div class="passador-overlay" id="passador-overlay" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Modo Passador">
+    <div class="passador-hud">
+      <div class="passador-hud-meta">
+        <span class="hud-clock" id="passador-clock">--:--</span>
+        <span class="hud-stopwatch" id="passador-stopwatch">00:00</span>
+        <span class="hud-pos" id="passador-position"></span>
+      </div>
+      <button class="passador-exit" id="passador-exit" type="button" aria-label="Sair do modo passador">Sair</button>
+    </div>
+    <div class="passador-zones">
+      <button class="passador-zone passador-prev" id="passador-prev" type="button" aria-label="Slide ou etapa anterior">
+        <span class="zone-arrow" aria-hidden="true">←</span>
+        <span class="zone-label">Anterior</span>
+      </button>
+      <button class="passador-zone passador-next" id="passador-next" type="button" aria-label="Próximo slide ou etapa">
+        <span class="zone-arrow" aria-hidden="true">→</span>
+        <span class="zone-label">Próximo</span>
+        <span class="zone-sub" id="passador-next-label"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Quick Slide Picker Modal -->
+  <div class="modal-backdrop" id="slides-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="slides-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 class="modal-title" id="slides-modal-title">Slides da apresentação</h2>
+        <button class="modal-close" id="slides-close" type="button" aria-label="Fechar lista de slides">Fechar</button>
+      </div>
+      <div class="slides-list" id="slides-list"></div>
+    </div>
+  </div>
+
+  <script>
+const statusPill = document.querySelector('#status-pill');
+const statusText = document.querySelector('#status-text');
+const titleElem = document.querySelector('#title');
+const positionElem = document.querySelector('#position');
+const previousBtn = document.querySelector('#previous');
+const nextBtn = document.querySelector('#next');
+const nextLabelElem = document.querySelector('#next-label');
+const blackBtn = document.querySelector('#black');
+const blackLabel = document.querySelector('#black-label');
+const whiteboardBtn = document.querySelector('#whiteboard');
+const whiteboardLabel = document.querySelector('#whiteboard-label');
+const laserBtn = document.querySelector('#laser-btn');
+const laserLabel = document.querySelector('#laser-label');
+const qrBtn = document.querySelector('#qr-btn');
+const qrLabel = document.querySelector('#qr-label');
+const slidesBtn = document.querySelector('#slides-btn');
+const passadorBtn = document.querySelector('#passador-btn');
+const fullscreenBtn = document.querySelector('#fullscreen-btn');
+const fullscreenEnterIcon = document.querySelector('#fullscreen-enter-icon');
+const fullscreenExitIcon = document.querySelector('#fullscreen-exit-icon');
+
+const previewCard = document.querySelector('#preview-card');
+const previewStage = document.querySelector('#preview-stage');
+const previewImg = document.querySelector('#preview');
+const previewPlaceholder = document.querySelector('#preview-placeholder');
+const previewIcon = document.querySelector('#preview-icon');
+const previewMessage = document.querySelector('#preview-message');
+const laserBadge = document.querySelector('#laser-badge');
+const laserTraceBtn = document.querySelector('#laser-trace-btn');
+const laserDot = document.querySelector('#laser-dot');
+
+const nextCard = document.querySelector('#next-card');
+const nextPreviewImg = document.querySelector('#next-preview');
+const nextPreviewPlaceholder = document.querySelector('#next-preview-placeholder');
+const nextPreviewIcon = document.querySelector('#next-preview-icon');
+const nextCardLabel = document.querySelector('#next-card-label');
+const nextCardTitle = document.querySelector('#next-card-title');
+
+const notesCard = document.querySelector('#notes-card');
+const notesContent = document.querySelector('#notes-content');
+
+const clockElem = document.querySelector('#clock');
+const stopwatchToggleBtn = document.querySelector('#stopwatch-toggle');
+const stopwatchIcon = document.querySelector('#stopwatch-icon');
+const stopwatchTimeElem = document.querySelector('#stopwatch-time');
+const stopwatchResetBtn = document.querySelector('#stopwatch-reset');
+const stopwatchCompact = document.querySelector('#stopwatch-compact');
+const stopwatchCompactTime = document.querySelector('#stopwatch-compact-time');
+const stopwatchCompactToggle = document.querySelector('#stopwatch-compact-toggle');
+const stopwatchCompactReset = document.querySelector('#stopwatch-compact-reset');
+
+const passadorOverlay = document.querySelector('#passador-overlay');
+const passadorClock = document.querySelector('#passador-clock');
+const passadorStopwatch = document.querySelector('#passador-stopwatch');
+const passadorPosition = document.querySelector('#passador-position');
+const passadorExitBtn = document.querySelector('#passador-exit');
+const passadorPrevBtn = document.querySelector('#passador-prev');
+const passadorNextBtn = document.querySelector('#passador-next');
+const passadorNextLabel = document.querySelector('#passador-next-label');
+
+const slidesModal = document.querySelector('#slides-modal');
+const slidesList = document.querySelector('#slides-list');
+const slidesCloseBtn = document.querySelector('#slides-close');
+
+// Token extraction
+const urlParams = new URLSearchParams(window.location.search);
+let token = urlParams.get('token') || '';
+try {
+  if (token) sessionStorage.setItem('apresentaqui.remoteToken', token);
+  else token = sessionStorage.getItem('apresentaqui.remoteToken') || '';
+} catch (_) {}
+if (urlParams.has('token')) {
+  urlParams.delete('token');
+  const query = urlParams.toString();
+  history.replaceState(history.state, '', location.pathname + (query ? '?' + query : '') + location.hash);
+}
+const reducedMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let state = null;
+let busy = false;
+let isConnected = false;
+let unauthorized = false;
+
+let ws = null;
+let wsGeneration = 0;
+let reconnectTimer = null;
+let reconnectDelay = 500;
+
+let previewKey = null;
+let previewUrl = null;
+let previewGeneration = 0;
+let previewAbort = null;
+let retryAfter = 0;
+
+let nextPreviewKey = null;
+let nextPreviewUrl = null;
+let nextPreviewGeneration = 0;
+let nextPreviewAbort = null;
+let nextRetryAfter = 0;
+
+let wakeLockSentinel = null;
+let wakeLockGeneration = 0;
+
+let laserMode = false;
+let spotlightMode = false;
+let timerReceivedAt = 0;
+let laserTracing = false;
+let laserPointActive = false;
+let laserActivePointerId = null;
+let lastLaserSentAt = 0;
+let pendingLaserCoords = null;
+let laserThrottleTimer = null;
+
+let swipeActive = false;
+let swipePointerId = null;
+let swipeStartX = 0;
+let swipeStartY = 0;
+
+let passadorOpen = false;
+let passadorFullscreenRequest = null;
+let expandedFallback = false;
+let fullscreenPending = false;
+let remoteOrientationLocked = false;
+let slidesModalOpen = false;
+let slidesThumbObserver = null;
+let slidesRenderedKey = '';
+let pendingNextEndFallback = false;
+
+// --- Vibration ---
+function safeVibrate(pattern) {
+  try {
+    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+      navigator.vibrate(pattern);
+    }
+  } catch (_) {}
+}
+
+function willNextLandOnEnd(current) {
+  if (!current || !current.next || current.nextKind === 'end') return true;
+  if (current.nextKind === 'step') {
+    const isLastSlide = current.slideIndex >= (current.slideCount - 1);
+    const nextStepIsLast = (current.stepIndex + 1) >= (current.stepCount - 1);
+    return isLastSlide && nextStepIsLast;
+  }
+  if (current.nextKind === 'slide') {
+    const nextSlideIndex = current.slideIndex + 1;
+    if (nextSlideIndex < (current.slideCount - 1)) return false;
+    const slides = Array.isArray(current.slides) ? current.slides : [];
+    const nextSlide = slides.find(s => s.index === nextSlideIndex) || slides[nextSlideIndex];
+    const nextSteps = nextSlide && typeof nextSlide.steps === 'number' ? nextSlide.steps : 1;
+    return nextSteps <= 1;
+  }
+  return false;
+}
+
+function vibrateForNext(current) {
+  if (!current || !current.next || current.nextKind === 'end') {
+    safeVibrate([70, 50, 70, 50, 110]);
+    pendingNextEndFallback = false;
+    return;
+  }
+  if (willNextLandOnEnd(current)) {
+    safeVibrate([70, 50, 70, 50, 110]);
+    pendingNextEndFallback = false;
+  } else if (current.nextKind === 'slide') {
+    safeVibrate([25, 45, 40]);
+    pendingNextEndFallback = true;
+  } else {
+    safeVibrate(18);
+    pendingNextEndFallback = true;
+  }
+}
+
+function triggerEndFlash(element) {
+  if (!element || reducedMotion) return;
+  element.classList.remove('flash-end');
+  void element.offsetWidth;
+  element.classList.add('flash-end');
+  setTimeout(() => element.classList.remove('flash-end'), 460);
+}
+
+// --- Icons ---
+const ICONS = {
+  loading: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="6" x2="12" y2="12"/><line x1="12" y1="12" x2="16" y2="14"/>',
+  black: '<rect x="2" y="3" width="20" height="14" rx="2" fill="currentColor"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>',
+  whiteboard: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/>',
+  error: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
+  end: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>',
+  next: '<polyline points="9 18 15 12 9 6"/>'
+};
+
+// --- Wake Lock ---
+async function acquireWakeLock() {
+  if (!isConnected || unauthorized || document.visibilityState !== 'visible') return;
+  if (typeof navigator === 'undefined' || !navigator.wakeLock || typeof navigator.wakeLock.request !== 'function') return;
+  if (wakeLockSentinel && !wakeLockSentinel.released) return;
+
+  const gen = ++wakeLockGeneration;
+  try {
+    const sentinel = await navigator.wakeLock.request('screen');
+    if (gen !== wakeLockGeneration || !isConnected || unauthorized || document.visibilityState !== 'visible') {
+      try { await sentinel.release(); } catch (_) {}
+      return;
+    }
+    wakeLockSentinel = sentinel;
+    sentinel.addEventListener('release', () => {
+      if (wakeLockSentinel === sentinel) {
+        wakeLockSentinel = null;
+      }
+      if (isConnected && !unauthorized && document.visibilityState === 'visible') {
+        acquireWakeLock();
+      }
+    });
+  } catch (_) {}
+}
+
+async function releaseWakeLock() {
+  wakeLockGeneration++;
+  const sentinel = wakeLockSentinel;
+  wakeLockSentinel = null;
+  if (sentinel) {
+    try { await sentinel.release(); } catch (_) {}
+  }
+}
+
+// --- Clock & Interactive Stopwatch ---
+let stopwatchReceivedAt = 0;
+
+function getStopwatchElapsedMs() {
+  const stopwatch = state?.stopwatch;
+  if (!stopwatch) return 0;
+  if (!stopwatch.running) return stopwatch.accumulatedMs ?? stopwatch.elapsedMs;
+  // The server samples elapsed time with its monotonic clock. Interpolate on
+  // receipt so differences between the device wall clocks don't skew the timer.
+  return stopwatch.elapsedMs + Math.max(0, performance.now() - stopwatchReceivedAt);
+}
+
+function formatStopwatch(ms) {
+  const totalSec = Math.floor(ms / 1000);
+  const hours = Math.floor(totalSec / 3600);
+  const mins = Math.floor((totalSec % 3600) / 60);
+  const secs = totalSec % 60;
+  const mm = String(mins).padStart(2, '0');
+  const ss = String(secs).padStart(2, '0');
+  return hours > 0 ? (hours + ':' + mm + ':' + ss) : (mm + ':' + ss);
+}
+
+function formatClock(date) {
+  return String(date.getHours()).padStart(2, '0') + ':' + String(date.getMinutes()).padStart(2, '0');
+}
+
+function renderTimers() {
+  const clockStr = formatClock(new Date());
+  const swStr = formatStopwatch(getStopwatchElapsedMs());
+  clockElem.textContent = clockStr;
+  passadorClock.textContent = clockStr;
+  passadorStopwatch.textContent = swStr;
+  const timer = state?.timer;
+  if (timer) {
+    const remaining = Math.max(0, timer.remainingMs -
+      (timer.status === 'running' ? performance.now() - timerReceivedAt : 0));
+    document.querySelector('#activity-timer-status').textContent =
+      'Timer ' + (timer.title || 'de atividade') + ' · ' +
+      formatStopwatch(Math.ceil(remaining / 1000) * 1000) +
+      (timer.status === 'paused' ? ' · pausado' : remaining === 0 ? ' · encerrado' : '');
+  }
+  const stopwatch = state?.stopwatch;
+  const running = Boolean(stopwatch?.running);
+  const stopwatchLabel = stopwatch?.goalMinutes ? swStr + ' / ' + stopwatch.goalMinutes + ' min' : swStr;
+  stopwatchTimeElem.textContent = stopwatchLabel;
+  stopwatchCompact.hidden = !stopwatch;
+  stopwatchCompactTime.textContent = 'Cronômetro da aula · ' + stopwatchLabel;
+  stopwatchCompactToggle.textContent = running ? 'Pausar cronômetro' : 'Retomar cronômetro';
+  stopwatchToggleBtn.setAttribute('aria-pressed', String(running));
+  stopwatchIcon.innerHTML = running
+    ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
+    : '<polygon points="6 4 20 12 6 20 6 4"/>';
+}
+
+stopwatchToggleBtn.onclick = stopwatchCompactToggle.onclick = () => {
+  if (!state?.stopwatch) return;
+  safeVibrate(15);
+  sendCommand({ action: 'stopwatchRunning', value: !state.stopwatch.running });
+};
+stopwatchResetBtn.onclick = stopwatchCompactReset.onclick = () => {
+  if (!state?.stopwatch) return;
+  safeVibrate(15);
+  sendCommand({ action: 'stopwatchReset' });
+};
+
+renderTimers();
+setInterval(renderTimers, 500);
+
+// --- Preview Fetching ---
+function clearPreview(message, iconKey = 'error') {
+  previewGeneration++;
+  previewAbort?.abort();
+  previewAbort = null;
+  previewKey = null;
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  previewUrl = null;
+  previewImg.removeAttribute('src');
+  previewImg.classList.remove('loading');
+  previewImg.hidden = true;
+  previewPlaceholder.hidden = false;
+  previewIcon.innerHTML = ICONS[iconKey] || ICONS.error;
+  previewMessage.textContent = message;
+}
+
+async function updatePreview(current) {
+  if (current.black) {
+    clearPreview('Tela preta ativa', 'black');
+    return;
+  }
+  if (current.whiteboard) {
+    clearPreview('Quadro branco ativo', 'whiteboard');
+    return;
+  }
+  const key = current.preview;
+  if (!key) {
+    clearPreview('Prévia indisponível', 'error');
+    return;
+  }
+  if (key === previewKey || Date.now() < retryAfter) return;
+
+  previewGeneration++;
+  previewAbort?.abort();
+  previewAbort = null;
+  previewKey = key;
+
+  if (previewUrl) {
+    previewImg.classList.add('loading');
+  } else {
+    previewPlaceholder.hidden = false;
+    previewIcon.innerHTML = ICONS.loading;
+    previewMessage.textContent = 'Carregando prévia…';
+  }
+
+  const generation = previewGeneration;
+  const controller = new AbortController();
+  previewAbort = controller;
+  const timeout = setTimeout(() => controller.abort(), 8000);
+
+  try {
+    const fetchUrl = '/remote/preview?frame=' + encodeURIComponent(key) + '&token=' + encodeURIComponent(token);
+    const response = await fetch(fetchUrl, {
+      headers: { 'X-Remote-Token': token },
+      cache: 'no-store',
+      signal: controller.signal,
+    });
+    if (!response.ok) throw new Error('Prévia indisponível');
+    const blob = await response.blob();
+    if (generation !== previewGeneration) return;
+
+    const url = URL.createObjectURL(blob);
+    const image = new Image();
+    image.src = url;
+    try {
+      await image.decode();
+    } catch (err) {
+      URL.revokeObjectURL(url);
+      throw err;
+    }
+    if (generation !== previewGeneration) {
+      URL.revokeObjectURL(url);
+      return;
+    }
+    const oldUrl = previewUrl;
+    previewUrl = url;
+    previewImg.src = url;
+    previewImg.classList.remove('loading');
+    previewImg.hidden = false;
+    if (oldUrl) URL.revokeObjectURL(oldUrl);
+    previewPlaceholder.hidden = true;
+  } catch (error) {
+    if (generation === previewGeneration) {
+      previewKey = null;
+      retryAfter = Date.now() + 2000;
+      previewImg.classList.remove('loading');
+      previewImg.hidden = true;
+      previewPlaceholder.hidden = false;
+      previewIcon.innerHTML = ICONS.error;
+      previewMessage.textContent = 'Prévia indisponível';
+    }
+  } finally {
+    clearTimeout(timeout);
+    if (generation === previewGeneration) previewAbort = null;
+  }
+}
+
+// --- Next Slide Thumbnail Fetching ---
+function clearNextPreview(iconKey = 'next') {
+  nextPreviewGeneration++;
+  nextPreviewAbort?.abort();
+  nextPreviewAbort = null;
+  nextPreviewKey = null;
+  if (nextPreviewUrl) URL.revokeObjectURL(nextPreviewUrl);
+  nextPreviewUrl = null;
+  nextPreviewImg.removeAttribute('src');
+  nextPreviewImg.hidden = true;
+  nextPreviewPlaceholder.hidden = false;
+  nextPreviewIcon.innerHTML = ICONS[iconKey] || ICONS.next;
+}
+
+async function updateNextPreview(current) {
+  if (current.black) {
+    clearNextPreview('black');
+    nextCardLabel.textContent = 'Tela preta ativa';
+    nextCardTitle.textContent = 'Toque em Voltar aos slides';
+    nextCard.disabled = busy || !current.next;
+    return;
+  }
+  if (current.whiteboard) {
+    clearNextPreview('whiteboard');
+    nextCardLabel.textContent = 'Quadro branco ativo';
+    nextCardTitle.textContent = 'Saia do quadro branco para avançar';
+    nextCard.disabled = busy || !current.next;
+    return;
+  }
+  if (!current.next || current.nextKind === 'end') {
+    clearNextPreview('end');
+    nextCardLabel.textContent = 'Último slide';
+    nextCardTitle.textContent = 'Fim da apresentação';
+    nextCard.disabled = true;
+    return;
+  }
+
+  nextCard.disabled = busy || !current.next;
+  nextCardLabel.textContent = current.nextLabel || (current.nextKind === 'step' ? 'Próxima etapa' : 'Próximo slide');
+  nextCardTitle.textContent = current.nextTitle || current.title || '';
+
+  const key = current.nextPreview;
+  if (!key) {
+    clearNextPreview('next');
+    return;
+  }
+  if (key === nextPreviewKey || Date.now() < nextRetryAfter) return;
+
+  nextPreviewGeneration++;
+  nextPreviewAbort?.abort();
+  nextPreviewAbort = null;
+  nextPreviewKey = key;
+
+  if (!nextPreviewUrl) {
+    nextPreviewPlaceholder.hidden = false;
+    nextPreviewIcon.innerHTML = ICONS.loading;
+  }
+
+  const generation = nextPreviewGeneration;
+  const controller = new AbortController();
+  nextPreviewAbort = controller;
+  const timeout = setTimeout(() => controller.abort(), 8000);
+
+  try {
+    const fetchUrl = '/remote/next-preview?frame=' + encodeURIComponent(key) + '&token=' + encodeURIComponent(token);
+    const response = await fetch(fetchUrl, {
+      headers: { 'X-Remote-Token': token },
+      cache: 'no-store',
+      signal: controller.signal,
+    });
+    if (!response.ok) throw new Error('Prévia seguinte indisponível');
+    const blob = await response.blob();
+    if (generation !== nextPreviewGeneration) return;
+
+    const url = URL.createObjectURL(blob);
+    const image = new Image();
+    image.src = url;
+    try {
+      await image.decode();
+    } catch (err) {
+      URL.revokeObjectURL(url);
+      throw err;
+    }
+    if (generation !== nextPreviewGeneration) {
+      URL.revokeObjectURL(url);
+      return;
+    }
+    const oldUrl = nextPreviewUrl;
+    nextPreviewUrl = url;
+    nextPreviewImg.src = url;
+    nextPreviewImg.hidden = false;
+    if (oldUrl) URL.revokeObjectURL(oldUrl);
+    nextPreviewPlaceholder.hidden = true;
+  } catch (error) {
+    if (generation === nextPreviewGeneration) {
+      nextPreviewKey = null;
+      nextRetryAfter = Date.now() + 2000;
+      nextPreviewImg.hidden = true;
+      nextPreviewPlaceholder.hidden = false;
+      nextPreviewIcon.innerHTML = ICONS.next;
+    }
+  } finally {
+    clearTimeout(timeout);
+    if (generation === nextPreviewGeneration) nextPreviewAbort = null;
+  }
+}
+
+// --- Commands (WS primary, HTTP POST fallback) ---
+async function sendCommand(payload, { quiet = false } = {}) {
+  if (!token || unauthorized) return null;
+  if (ws && ws.readyState === WebSocket.OPEN) {
+    try {
+      ws.send(JSON.stringify(payload));
+      return true;
+    } catch (_) {}
+  }
+  if (quiet) return null;
+  if (busy) return null;
+  busy = true;
+  if (state) render(state);
+  try {
+    const response = await fetch('/remote/command', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Remote-Token': token,
+      },
+      body: JSON.stringify(payload),
+      cache: 'no-store'
+    });
+    if (response.status === 401 || response.status === 403) {
+      busy = false;
+      handleUnauthorized('Controle não autorizado ou sessão expirada.');
+      return null;
+    }
+    if (!response.ok) throw new Error('Falha: ' + response.status);
+    const current = await response.json();
+    busy = false;
+    if (current) render(current);
+    return current;
+  } catch (_) {
+    busy = false;
+    if (state) render(state);
+    return null;
+  }
+}
+
+function advanceNext(feedbackTarget) {
+  if (!state) return;
+  vibrateForNext(state);
+  if (!state.next) {
+    triggerEndFlash(feedbackTarget || nextBtn);
+    return;
+  }
+  sendCommand({ action: 'next' });
+}
+
+function goPrevious() {
+  if (!state || !state.previous) return;
+  safeVibrate(14);
+  sendCommand({ action: 'previous' });
+}
+
+// --- Laser Touchpad & Swipe ---
+function getLaserMetrics() {
+  const stageRect = previewStage.getBoundingClientRect();
+  let renderW = stageRect.width;
+  let renderH = stageRect.height;
+  let offsetX = 0;
+  let offsetY = 0;
+
+  const hasImage = (!state || !state.whiteboard) && !previewImg.hidden && previewImg.naturalWidth > 0 && previewImg.naturalHeight > 0;
+  const targetAspect = hasImage ? (previewImg.naturalWidth / previewImg.naturalHeight) : (16 / 9);
+  const boxAspect = stageRect.height > 0 ? (stageRect.width / stageRect.height) : targetAspect;
+
+  if (targetAspect > boxAspect) {
+    renderW = stageRect.width;
+    renderH = stageRect.width / targetAspect;
+    offsetX = 0;
+    offsetY = (stageRect.height - renderH) / 2;
+  } else {
+    renderH = stageRect.height;
+    renderW = stageRect.height * targetAspect;
+    offsetX = (stageRect.width - renderW) / 2;
+    offsetY = 0;
+  }
+
+  return { stageRect, renderW, renderH, offsetX, offsetY };
+}
+
+function mapClientToLaser(clientX, clientY) {
+  const { stageRect, renderW, renderH, offsetX, offsetY } = getLaserMetrics();
+  if (renderW <= 0 || renderH <= 0) return { x: 0.5, y: 0.5, left: 0, top: 0 };
+  const x = Math.min(1, Math.max(0, (clientX - stageRect.left - offsetX) / renderW));
+  const y = Math.min(1, Math.max(0, (clientY - stageRect.top - offsetY) / renderH));
+  return {
+    x: Number(x.toFixed(4)),
+    y: Number(y.toFixed(4)),
+    left: offsetX + x * renderW,
+    top: offsetY + y * renderH
+  };
+}
+
+function showLocalLaserDot(left, top) {
+  const color = (state && state.laserColor) || '#F32F45';
+  laserDot.style.setProperty('--laser', color);
+  laserDot.style.left = left + 'px';
+  laserDot.style.top = top + 'px';
+  laserDot.hidden = false;
+}
+
+function flushLaserMove(x, y) {
+  lastLaserSentAt = Date.now();
+  pendingLaserCoords = null;
+  sendCommand({ action: 'laser', x, y, tracing: laserTracing, mode: spotlightMode ? 'spotlight' : 'laser' }, { quiet: true });
+}
+
+function scheduleLaserMove(x, y) {
+  const now = Date.now();
+  const elapsed = now - lastLaserSentAt;
+  if (elapsed >= 33) {
+    if (laserThrottleTimer) {
+      clearTimeout(laserThrottleTimer);
+      laserThrottleTimer = null;
+    }
+    flushLaserMove(x, y);
+  } else {
+    pendingLaserCoords = { x, y };
+    if (!laserThrottleTimer) {
+      laserThrottleTimer = setTimeout(() => {
+        laserThrottleTimer = null;
+        if (laserPointActive && pendingLaserCoords) {
+          flushLaserMove(pendingLaserCoords.x, pendingLaserCoords.y);
+        }
+      }, 33 - elapsed);
+    }
+  }
+}
+
+function clearLaserRemote(forceSend = false) {
+  const wasPointActive = laserPointActive || pendingLaserCoords !== null || laserThrottleTimer !== null;
+  laserPointActive = false;
+  laserActivePointerId = null;
+  pendingLaserCoords = null;
+  if (laserThrottleTimer) {
+    clearTimeout(laserThrottleTimer);
+    laserThrottleTimer = null;
+  }
+  laserDot.hidden = true;
+  if ((wasPointActive || forceSend) && isConnected && !unauthorized) {
+    sendCommand({ action: 'laser', x: null, y: null }, { quiet: true });
+  }
+}
+
+function setLaserMode(enabled) {
+  const nextVal = Boolean(enabled) && Boolean(state && !state.black && isConnected);
+  if (laserMode === nextVal) return;
+  if (!nextVal) {
+    clearLaserRemote(true);
+  }
+  laserMode = nextVal;
+  previewCard.classList.toggle('laser-active', laserMode);
+  laserBadge.hidden = !laserMode;
+  laserBtn.setAttribute('aria-pressed', String(laserMode));
+  laserLabel.textContent = laserMode && !spotlightMode ? 'Sair do laser' : 'Laser';
+  document.querySelector('.laser-badge-label').lastChild.textContent =
+    spotlightMode ? ' Holofote ativo · arraste na prévia' : ' Laser ativo · arraste na prévia';
+  document.querySelector('#spotlight-btn').setAttribute('aria-pressed', String(laserMode && spotlightMode));
+  laserBtn.setAttribute('aria-pressed', String(laserMode && !spotlightMode));
+  laserTraceBtn.hidden = spotlightMode;
+}
+
+function renderActivities(current) {
+  const board = current.whiteboard;
+  document.documentElement.classList.toggle('remote-whiteboard', Boolean(board));
+  document.querySelector('#board-pages').hidden = !board;
+  document.querySelector('#board-page-label').textContent =
+    'Página ' + (current.whiteboardPage + 1) + ' de ' + current.whiteboardPageCount;
+  document.querySelector('#board-previous').disabled = busy || current.whiteboardPage <= 0;
+  document.querySelector('#board-next').disabled = busy || current.whiteboardPage + 1 >= current.whiteboardPageCount;
+  document.querySelector('#board-add').disabled = busy;
+
+  const goalInput = document.querySelector('#stopwatch-goal');
+  if (document.activeElement !== goalInput && goalInput.dataset.goal !== String(current.stopwatch?.goalMinutes ?? '')) {
+    goalInput.dataset.goal = String(current.stopwatch?.goalMinutes ?? '');
+    goalInput.value = goalInput.dataset.goal;
+  }
+  const timer = current.timer;
+  document.querySelector('#activity-timer-status').textContent = timer ? '' : 'Nenhum timer ativo';
+  document.querySelector('#activity-minutes').hidden = Boolean(timer);
+  document.querySelector('label[for="activity-minutes"]').hidden = Boolean(timer);
+  document.querySelector('#activity-start').hidden = Boolean(timer);
+  document.querySelector('#activity-pause').hidden = !timer || timer.status === 'finished';
+  document.querySelector('#activity-pause').textContent = timer?.status === 'paused' ? 'Retomar' : 'Pausar';
+  document.querySelector('#activity-add').hidden = !timer;
+  document.querySelector('#activity-clear').hidden = !timer;
+  const poll = current.poll;
+  document.querySelector('#poll-status').textContent = poll
+    ? poll.question + ' · ' + (poll.isOpen ? 'aberta' : 'encerrada') +
+      ' · ' + poll.counts.reduce((sum, value) => sum + value, 0) + ' votos'
+    : 'Nenhuma enquete ativa';
+  document.querySelector('#poll-preset').hidden = Boolean(poll);
+  document.querySelector('label[for="poll-preset"]').hidden = Boolean(poll);
+  document.querySelector('#poll-start').hidden = Boolean(poll);
+  document.querySelector('#poll-toggle').hidden = !poll;
+  document.querySelector('#poll-toggle').textContent = poll?.isOpen ? 'Encerrar votação' : 'Reabrir votação';
+  document.querySelector('#poll-project').hidden = !poll;
+  document.querySelector('#poll-project').textContent = poll?.showResultsOnProjection ? 'Ocultar resultados' : 'Projetar resultados';
+  document.querySelector('#poll-clear').hidden = !poll;
+  for (const control of document.querySelectorAll('#board-pages button, #activities button, #activities input, #activities select')) {
+    if (!control.id.startsWith('board-')) control.disabled = busy || !isConnected;
+  }
+  renderTimers();
+}
+
+laserTraceBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+laserTraceBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  safeVibrate(15);
+  laserTracing = !laserTracing;
+  laserTraceBtn.setAttribute('aria-pressed', String(laserTracing));
+});
+
+function resetSwipeVisual() {
+  if (!reducedMotion) {
+    previewStage.classList.add('swipe-reset');
+  }
+  previewStage.style.transform = '';
+  previewStage.style.opacity = '';
+}
+
+previewCard.addEventListener('pointerdown', (e) => {
+  if (!isConnected || !state) return;
+  if (laserMode) {
+    if (e.target && e.target.closest && e.target.closest('#laser-badge')) return;
+    e.preventDefault();
+    laserActivePointerId = e.pointerId;
+    laserPointActive = true;
+    try { previewCard.setPointerCapture(e.pointerId); } catch (_) {}
+    const mapped = mapClientToLaser(e.clientX, e.clientY);
+    showLocalLaserDot(mapped.left, mapped.top);
+    flushLaserMove(mapped.x, mapped.y);
+    return;
+  }
+  if (!e.isPrimary) return;
+  swipeActive = true;
+  swipePointerId = e.pointerId;
+  swipeStartX = e.clientX;
+  swipeStartY = e.clientY;
+  previewStage.classList.remove('swipe-reset');
+});
+
+previewCard.addEventListener('pointermove', (e) => {
+  if (laserMode) {
+    if (!laserPointActive || e.pointerId !== laserActivePointerId) return;
+    e.preventDefault();
+    const mapped = mapClientToLaser(e.clientX, e.clientY);
+    showLocalLaserDot(mapped.left, mapped.top);
+    scheduleLaserMove(mapped.x, mapped.y);
+    return;
+  }
+  if (!swipeActive || e.pointerId !== swipePointerId) return;
+  const dx = e.clientX - swipeStartX;
+  const dy = e.clientY - swipeStartY;
+  if (!reducedMotion && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+    const clamped = Math.max(-44, Math.min(44, dx * 0.35));
+    previewStage.style.transform = 'translateX(' + clamped + 'px)';
+    previewStage.style.opacity = String(Math.max(0.7, 1 - Math.abs(clamped) / 140));
+  }
+});
+
+function handlePreviewPointerEnd(e, cancelled) {
+  if (laserMode || laserPointActive) {
+    if (e.pointerId === laserActivePointerId || cancelled) {
+      try {
+        if (previewCard.hasPointerCapture && previewCard.hasPointerCapture(e.pointerId)) {
+          previewCard.releasePointerCapture(e.pointerId);
+        }
+      } catch (_) {}
+      clearLaserRemote();
+    }
+  }
+  if (!swipeActive || e.pointerId !== swipePointerId) return;
+  swipeActive = false;
+  swipePointerId = null;
+  resetSwipeVisual();
+  if (cancelled || laserMode) return;
+
+  const dx = e.clientX - swipeStartX;
+  const dy = e.clientY - swipeStartY;
+  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+    if (dx < -48) {
+      advanceNext(previewCard);
+    } else if (dx > 48) {
+      goPrevious();
+    }
+  }
+}
+
+previewCard.addEventListener('pointerup', (e) => handlePreviewPointerEnd(e, false));
+previewCard.addEventListener('pointercancel', (e) => handlePreviewPointerEnd(e, true));
+previewCard.addEventListener('lostpointercapture', (e) => {
+  if (laserPointActive && e.pointerId === laserActivePointerId) {
+    clearLaserRemote();
+  }
+});
+
+function syncFullscreenButton() {
+  const expanded = expandedFallback || Boolean(document.fullscreenElement);
+  if (!document.fullscreenElement && remoteOrientationLocked) {
+    screen.orientation?.unlock();
+    remoteOrientationLocked = false;
+  }
+  document.documentElement.classList.toggle('remote-expanded', expanded);
+  document.querySelector('#rotate-hint').hidden = !expanded || passadorOpen;
+  fullscreenBtn.setAttribute('aria-pressed', String(expanded));
+  fullscreenBtn.title = expanded ? 'Sair da tela cheia' : 'Entrar em tela cheia';
+  fullscreenEnterIcon.toggleAttribute('hidden', expanded);
+  fullscreenExitIcon.toggleAttribute('hidden', !expanded);
+}
+
+async function toggleRemoteFullscreen() {
+  if (fullscreenPending) return;
+  fullscreenPending = true;
+  try {
+    if (expandedFallback) {
+      expandedFallback = false;
+    } else if (document.fullscreenElement) {
+      await document.exitFullscreen().catch(() => {});
+    } else if (document.documentElement.requestFullscreen) {
+      try {
+        await document.documentElement.requestFullscreen();
+        if (screen.orientation?.lock && matchMedia('(pointer: coarse)').matches) {
+          try {
+            await screen.orientation.lock('landscape');
+            remoteOrientationLocked = true;
+            if (!document.fullscreenElement) {
+              screen.orientation.unlock();
+              remoteOrientationLocked = false;
+            }
+          } catch (_) {}
+        }
+      } catch (_) {
+        expandedFallback = true;
+      }
+    } else {
+      expandedFallback = true;
+    }
+  } finally {
+    fullscreenPending = false;
+    syncFullscreenButton();
+  }
+}
+
+document.addEventListener('fullscreenchange', syncFullscreenButton);
+fullscreenBtn.onclick = toggleRemoteFullscreen;
+
+// --- Modo Passador (Fullscreen Blind Navigation) ---
+function openPassador() {
+  if (!state || !isConnected || fullscreenPending || passadorOpen) return;
+  safeVibrate(15);
+  if (laserMode) setLaserMode(false);
+  if (slidesModalOpen) closeSlidesModal();
+  passadorOpen = true;
+  passadorOverlay.hidden = false;
+  passadorOverlay.setAttribute('aria-hidden', 'false');
+  syncPassadorUI(state);
+  passadorNextBtn.focus();
+  if (document.documentElement.requestFullscreen && !document.fullscreenElement && !expandedFallback) {
+    passadorFullscreenRequest = document.documentElement.requestFullscreen().catch(() => {});
+  }
+}
+
+async function closePassador() {
+  if (!passadorOpen) return;
+  passadorOpen = false;
+  passadorOverlay.hidden = true;
+  passadorOverlay.setAttribute('aria-hidden', 'true');
+  passadorBtn.focus();
+  const request = passadorFullscreenRequest;
+  passadorFullscreenRequest = null;
+  if (request) {
+    fullscreenPending = true;
+    try {
+      await request;
+      if (document.fullscreenElement) await document.exitFullscreen();
+    } catch (_) {
+      // The browser may have already left fullscreen.
+    } finally {
+      fullscreenPending = false;
+    }
+  }
+}
+
+function syncPassadorUI(current) {
+  if (!passadorOpen) return;
+  if (!current) {
+    passadorPosition.textContent = 'Sem conexão';
+    passadorPrevBtn.disabled = true;
+    passadorNextLabel.textContent = '';
+    return;
+  }
+  passadorPosition.textContent = current.position || '';
+  passadorPrevBtn.disabled = busy || !current.previous;
+  const isEnd = !current.next;
+  passadorNextBtn.classList.toggle('is-end', isEnd);
+  passadorNextLabel.textContent = isEnd ? 'Último slide' : (current.nextLabel || '');
+}
+
+passadorBtn.onclick = openPassador;
+passadorExitBtn.onclick = () => {
+  safeVibrate(15);
+  closePassador();
+};
+passadorPrevBtn.onclick = goPrevious;
+passadorNextBtn.onclick = () => advanceNext(passadorNextBtn);
+
+// --- Quick Slide Picker Modal ---
+function disconnectThumbObserver() {
+  if (slidesThumbObserver) {
+    slidesThumbObserver.disconnect();
+    slidesThumbObserver = null;
+  }
+}
+
+function buildSlidesList(current) {
+  const slides = Array.isArray(current.slides) ? current.slides : [];
+  const version = current.presentationVersion || '';
+  const key = version + ':' + slides.length + ':' + slides.map(s => s.title + '#' + s.steps).join('|');
+
+  if (key !== slidesRenderedKey) {
+    disconnectThumbObserver();
+    slidesList.innerHTML = '';
+    slidesRenderedKey = key;
+
+    if (typeof IntersectionObserver === 'function') {
+      slidesThumbObserver = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const img = entry.target.querySelector('img');
+          const src = img && img.dataset.src;
+          if (src) {
+            img.src = src;
+            delete img.dataset.src;
+          }
+          slidesThumbObserver?.unobserve(entry.target);
+        }
+      }, { root: slidesList, rootMargin: '240px 0px' });
+    }
+
+    for (const slide of slides) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'slide-item';
+      btn.dataset.index = String(slide.index);
+
+      const thumbBox = document.createElement('div');
+      thumbBox.className = 'slide-item-thumb-box';
+      const fallback = document.createElement('span');
+      fallback.textContent = String(slide.index + 1);
+      thumbBox.appendChild(fallback);
+
+      if (version) {
+        const img = document.createElement('img');
+        img.alt = 'Miniatura do slide ' + (slide.index + 1);
+        img.hidden = true;
+        const thumbUrl = '/remote/thumb?version=' + encodeURIComponent(version) + '&slide=' + encodeURIComponent(slide.index) + '&token=' + encodeURIComponent(token);
+        img.onload = () => {
+          img.hidden = false;
+          fallback.hidden = true;
+        };
+        img.onerror = () => {
+          img.hidden = true;
+          fallback.hidden = false;
+        };
+        thumbBox.appendChild(img);
+        if (slidesThumbObserver) {
+          img.dataset.src = thumbUrl;
+          slidesThumbObserver.observe(thumbBox);
+        } else {
+          img.src = thumbUrl;
+        }
+      }
+
+      const info = document.createElement('div');
+      info.className = 'slide-item-info';
+
+      const top = document.createElement('div');
+      top.className = 'slide-item-top';
+
+      const num = document.createElement('span');
+      num.className = 'slide-item-num';
+      num.textContent = 'Slide ' + (slide.index + 1);
+      top.appendChild(num);
+
+      const stepsBadge = document.createElement('span');
+      stepsBadge.className = 'slide-item-steps';
+      const stepNum = typeof slide.steps === 'number' ? slide.steps : 1;
+      stepsBadge.textContent = stepNum > 1 ? (stepNum + ' etapas') : '1 etapa';
+      top.appendChild(stepsBadge);
+
+      const title = document.createElement('span');
+      title.className = 'slide-item-title';
+      title.textContent = slide.title || ('Slide ' + (slide.index + 1));
+
+      info.appendChild(top);
+      info.appendChild(title);
+
+      btn.appendChild(thumbBox);
+      btn.appendChild(info);
+
+      btn.onclick = () => {
+        safeVibrate(15);
+        sendCommand({ action: 'goToSlide', value: slide.index });
+        closeSlidesModal();
+      };
+
+      slidesList.appendChild(btn);
+    }
+  }
+
+  for (const item of slidesList.querySelectorAll('.slide-item')) {
+    const isActive = Number(item.dataset.index) === current.slideIndex;
+    item.classList.toggle('active', isActive);
+    if (isActive) {
+      item.setAttribute('aria-current', 'true');
+    } else {
+      item.removeAttribute('aria-current');
+    }
+  }
+}
+
+function openSlidesModal() {
+  if (!state || !isConnected || state.whiteboard) return;
+  safeVibrate(15);
+  slidesModalOpen = true;
+  slidesModal.hidden = false;
+  slidesModal.setAttribute('aria-hidden', 'false');
+  buildSlidesList(state);
+  const activeItem = slidesList.querySelector('.slide-item.active');
+  if (activeItem && typeof activeItem.scrollIntoView === 'function') {
+    activeItem.scrollIntoView({ block: 'nearest' });
+  }
+  slidesCloseBtn.focus();
+}
+
+function closeSlidesModal() {
+  if (!slidesModalOpen) return;
+  slidesModalOpen = false;
+  slidesModal.hidden = true;
+  slidesModal.setAttribute('aria-hidden', 'true');
+}
+
+slidesBtn.onclick = openSlidesModal;
+positionElem.onclick = openSlidesModal;
+slidesCloseBtn.onclick = () => {
+  safeVibrate(15);
+  closeSlidesModal();
+};
+slidesModal.addEventListener('click', (e) => {
+  if (e.target === slidesModal) closeSlidesModal();
+});
+
+// --- Render & Disconnect ---
+function render(current) {
+  const root = document.documentElement;
+  const theme = current.appearance ?? 'indigoCyan';
+  if (root.dataset.theme !== theme) {
+    root.dataset.theme = theme;
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.content = getComputedStyle(root).getPropertyValue('--background').trim();
+    }
+  }
+
+  if (pendingNextEndFallback) {
+    pendingNextEndFallback = false;
+    if (!current.next || current.nextKind === 'end') {
+      safeVibrate([70, 50, 70, 50, 110]);
+    }
+  }
+
+  if (state?.stopwatch !== current.stopwatch) stopwatchReceivedAt = performance.now();
+  state = current;
+  timerReceivedAt = performance.now();
+  renderActivities(current);
+  stopwatchToggleBtn.disabled = stopwatchResetBtn.disabled = !current.stopwatch || busy;
+
+  if (current.laserColor) {
+    root.style.setProperty('--laser', current.laserColor);
+  }
+  if (current.black && laserMode) {
+    setLaserMode(false);
+  }
+  if (current.whiteboard && slidesModalOpen) {
+    closeSlidesModal();
+  }
+
+  updatePreview(current);
+  updateNextPreview(current);
+
+  // Status Badge
+  statusPill.className = 'status-pill status-connected';
+  statusText.textContent = current.whiteboard ? 'Quadro branco' : 'Conectado';
+
+  // Header info
+  titleElem.textContent = current.title || '';
+  positionElem.textContent = current.position || '';
+  positionElem.disabled = busy || Boolean(current.whiteboard) || !Array.isArray(current.slides) || current.slides.length === 0;
+
+  // Header quick buttons
+  slidesBtn.disabled = busy || Boolean(current.whiteboard) || !Array.isArray(current.slides) || current.slides.length === 0;
+  slidesBtn.title = current.whiteboard ? 'Indisponível durante o quadro branco' : 'Lista rápida de slides';
+  passadorBtn.disabled = false;
+
+  // Presenter notes
+  if (current.notes && current.notes.trim().length > 0) {
+    notesCard.hidden = false;
+    notesContent.textContent = current.notes;
+  } else {
+    notesCard.hidden = true;
+  }
+
+  // Navigation buttons
+  previousBtn.disabled = busy || !current.previous;
+  nextBtn.disabled = busy || !current.next;
+  nextLabelElem.textContent = current.nextLabel || (current.nextKind === 'end' ? 'Último slide' : '');
+
+  // Bottom toolbar
+  laserBtn.disabled = busy || Boolean(current.black);
+  laserBtn.title = current.black ? 'Indisponível com a tela preta ativa' : 'Usar a prévia como apontador laser';
+  laserBtn.setAttribute('aria-pressed', String(laserMode && !spotlightMode));
+  document.querySelector('#spotlight-btn').disabled = busy || Boolean(current.black);
+  document.querySelector('#spotlight-btn').setAttribute('aria-pressed', String(laserMode && spotlightMode));
+
+  const qrAvailable = Boolean(current.projectionQrAvailable);
+  const qrVisible = Boolean(current.projectionQrVisible);
+  qrBtn.disabled = busy || !qrAvailable;
+  qrBtn.setAttribute('aria-pressed', String(qrVisible));
+  qrLabel.textContent = qrVisible ? 'Ocultar QR' : 'QR no telão';
+  qrBtn.title = qrAvailable
+    ? 'Alternar QR Code dos alunos no telão (Shift+Q)'
+    : 'Inicie a apresentação ou habilite o compartilhamento para exibir o QR no telão';
+
+  blackBtn.disabled = busy;
+  blackBtn.setAttribute('aria-pressed', String(current.black));
+  blackLabel.textContent = current.black ? 'Voltar aos slides' : 'Tela preta';
+
+  whiteboardBtn.disabled = busy;
+  whiteboardBtn.setAttribute('aria-pressed', String(current.whiteboard));
+  whiteboardLabel.textContent = current.whiteboard ? 'Voltar aos slides' : 'Quadro branco';
+
+  if (slidesModalOpen) {
+    buildSlidesList(current);
+  }
+  syncPassadorUI(current);
+}
+
+function handleUnauthorized(message) {
+  unauthorized = true;
+  try { sessionStorage.removeItem('apresentaqui.remoteToken'); } catch (_) {}
+  isConnected = false;
+  if (reconnectTimer) {
+    clearTimeout(reconnectTimer);
+    reconnectTimer = null;
+  }
+  if (ws) {
+    try { ws.close(); } catch (_) {}
+    ws = null;
+  }
+  disconnected(message, true);
+}
+
+function disconnected(message, isUnauthorized = false) {
+  isConnected = false;
+  state = null;
+  document.documentElement.classList.remove('remote-whiteboard');
+  stopwatchToggleBtn.disabled = stopwatchResetBtn.disabled = true;
+  renderTimers();
+  releaseWakeLock();
+  setLaserMode(false);
+  if (slidesModalOpen) closeSlidesModal();
+  if (passadorOpen && isUnauthorized) closePassador();
+
+  clearPreview(message || 'Prévia indisponível');
+  clearNextPreview('next');
+  nextCardLabel.textContent = isUnauthorized ? 'Não autorizado' : 'Sem conexão';
+  nextCardTitle.textContent = '';
+  nextCard.disabled = true;
+
+  statusPill.className = 'status-pill ' + (isUnauthorized ? 'status-unauthorized' : 'status-disconnected');
+  statusText.textContent = isUnauthorized ? 'Não autorizado' : 'Sem conexão';
+  positionElem.textContent = '';
+  positionElem.disabled = true;
+  notesCard.hidden = true;
+  previousBtn.disabled = true;
+  nextBtn.disabled = true;
+  nextLabelElem.textContent = '';
+  laserBtn.disabled = true;
+  document.querySelector('#spotlight-btn').disabled = true;
+  document.querySelector('#board-pages').hidden = true;
+  for (const control of document.querySelectorAll('#activities button, #activities input, #activities select')) control.disabled = true;
+  qrBtn.disabled = true;
+  blackBtn.disabled = true;
+  whiteboardBtn.disabled = true;
+  slidesBtn.disabled = true;
+  passadorBtn.disabled = true;
+  syncPassadorUI(null);
+}
+
+// --- WebSocket Connection with Exponential Backoff ---
+function scheduleReconnect() {
+  if (unauthorized || !token || reconnectTimer) return;
+  const delay = reconnectDelay;
+  reconnectDelay = Math.min(5000, reconnectDelay * 2);
+  reconnectTimer = setTimeout(() => {
+    reconnectTimer = null;
+    connectWs();
+  }, delay);
+}
+
+function connectWs() {
+  if (!token) {
+    handleUnauthorized('Token de segurança ausente. Escaneie o QR Code no computador.');
+    return;
+  }
+  if (unauthorized) return;
+  if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) return;
+
+  if (reconnectTimer) {
+    clearTimeout(reconnectTimer);
+    reconnectTimer = null;
+  }
+
+  const gen = ++wsGeneration;
+  statusPill.className = 'status-pill status-reconnecting';
+  statusText.textContent = state ? 'Reconectando…' : 'Conectando…';
+
+  const wsProto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+  const wsUrl = wsProto + '//' + window.location.host + '/remote/ws?token=' + encodeURIComponent(token);
+
+  let socket;
+  try {
+    socket = new WebSocket(wsUrl);
+  } catch (_) {
+    scheduleReconnect();
+    return;
+  }
+  ws = socket;
+
+  socket.onopen = () => {
+    if (gen !== wsGeneration) return;
+    isConnected = true;
+    reconnectDelay = 500;
+    acquireWakeLock();
+  };
+
+  socket.onmessage = (event) => {
+    if (gen !== wsGeneration) return;
+    try {
+      const data = JSON.parse(event.data);
+      if (data && (data.type === 'state' || typeof data.position === 'string')) {
+        isConnected = true;
+        reconnectDelay = 500;
+        render(data);
+        acquireWakeLock();
+      }
+    } catch (_) {}
+  };
+
+  socket.onerror = () => {};
+
+  socket.onclose = async (event) => {
+    if (gen !== wsGeneration) return;
+    ws = null;
+    isConnected = false;
+    clearLaserRemote();
+    releaseWakeLock();
+
+    if (event.code === 4401) {
+      handleUnauthorized('Controle não autorizado ou sessão expirada.');
+      return;
+    }
+
+    if (!unauthorized) {
+      try {
+        const probe = await fetch('/remote/state', {
+          headers: { 'X-Remote-Token': token },
+          cache: 'no-store'
+        });
+        if (probe.status === 401 || probe.status === 403) {
+          handleUnauthorized('Controle não autorizado ou sessão expirada.');
+          return;
+        }
+      } catch (_) {}
+    }
+
+    if (!unauthorized) {
+      disconnected('Sem conexão. Tentando reconectar…', false);
+      scheduleReconnect();
+    }
+  };
+}
+
+// --- Button Handlers ---
+previousBtn.onclick = goPrevious;
+nextBtn.onclick = () => advanceNext(nextBtn);
+nextCard.onclick = () => advanceNext(nextCard);
+blackBtn.onclick = () => {
+  if (!state) return;
+  safeVibrate(15);
+  sendCommand({ action: 'black', value: !state.black });
+};
+whiteboardBtn.onclick = () => {
+  if (!state) return;
+  safeVibrate(15);
+  sendCommand({ action: 'whiteboard', value: !state.whiteboard });
+};
+qrBtn.onclick = () => {
+  if (!state || !state.projectionQrAvailable) return;
+  safeVibrate(15);
+  sendCommand({ action: 'projectionQr' });
+};
+laserBtn.onclick = () => {
+  if (!state || state.black) return;
+  safeVibrate(15);
+  const enable = !laserMode || spotlightMode;
+  if (laserMode) setLaserMode(false);
+  spotlightMode = false;
+  setLaserMode(enable);
+};
+document.querySelector('#spotlight-btn').onclick = () => {
+  if (!state || state.black) return;
+  const enable = !laserMode || !spotlightMode;
+  if (laserMode) setLaserMode(false);
+  spotlightMode = true;
+  setLaserMode(enable);
+};
+document.querySelector('#board-previous').onclick = () => sendCommand({action: 'whiteboardPage', value: state.whiteboardPage - 1});
+document.querySelector('#board-next').onclick = () => sendCommand({action: 'whiteboardPage', value: state.whiteboardPage + 1});
+document.querySelector('#board-add').onclick = () => sendCommand({action: 'whiteboardAddPage'});
+document.querySelector('#stopwatch-goal-save').onclick = () => {
+  const input = document.querySelector('#stopwatch-goal');
+  if (!input.reportValidity()) return;
+  sendCommand({ action: 'stopwatchGoal', value: input.value === '' ? null : Number(input.value) });
+};
+document.querySelector('#activity-start').onclick = () => {
+  const input = document.querySelector('#activity-minutes');
+  if (!input.reportValidity()) return;
+  const minutes = Number(input.value);
+  if (!Number.isInteger(minutes) || minutes < 1 || minutes > 1440) return;
+  sendCommand({action: 'timerStart', seconds: minutes * 60});
+};
+document.querySelector('#activity-pause').onclick = () => sendCommand({action: state.timer?.status === 'paused' ? 'timerResume' : 'timerPause'});
+document.querySelector('#activity-add').onclick = () => sendCommand({action: 'timerAddMinute'});
+document.querySelector('#activity-clear').onclick = () => sendCommand({action: 'timerClear'});
+document.querySelector('#poll-start').onclick = () => sendCommand({action: 'pollStart', preset: document.querySelector('#poll-preset').value});
+document.querySelector('#poll-toggle').onclick = () => sendCommand({action: state.poll?.isOpen ? 'pollClose' : 'pollReopen'});
+document.querySelector('#poll-project').onclick = () => sendCommand({action: 'pollProjection', value: !state.poll?.showResultsOnProjection});
+document.querySelector('#poll-clear').onclick = () => sendCommand({action: 'pollClear'});
+
+// --- Keyboard Shortcuts & Visibility ---
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const activities = document.querySelector('#activities');
+    if (activities.open && document.documentElement.classList.contains('remote-expanded')) {
+      e.preventDefault();
+      activities.open = false;
+      activities.querySelector('summary').focus();
+      return;
+    }
+    if (slidesModalOpen) {
+      e.preventDefault();
+      closeSlidesModal();
+      return;
+    }
+    if (passadorOpen) {
+      e.preventDefault();
+      closePassador();
+      return;
+    }
+    if (laserMode) {
+      e.preventDefault();
+      setLaserMode(false);
+      return;
+    }
+    if (expandedFallback) {
+      e.preventDefault();
+      toggleRemoteFullscreen();
+      return;
+    }
+  }
+
+  if (slidesModalOpen) return;
+
+  if ((e.key === 'Q' || e.key === 'q') && e.shiftKey) {
+    if (state && state.projectionQrAvailable) {
+      e.preventDefault();
+      safeVibrate(15);
+      sendCommand({ action: 'projectionQr' });
+    }
+    return;
+  }
+
+  if (e.key === 'ArrowLeft') {
+    if (passadorOpen || document.activeElement === document.body) {
+      e.preventDefault();
+      goPrevious();
+    }
+  } else if (e.key === 'ArrowRight' || e.key === ' ') {
+    if (passadorOpen || (e.key === 'ArrowRight' && document.activeElement === document.body)) {
+      e.preventDefault();
+      advanceNext(passadorOpen ? passadorNextBtn : nextBtn);
+    }
+  }
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') {
+    clearLaserRemote(laserMode);
+    releaseWakeLock();
+  } else if (document.visibilityState === 'visible') {
+    if (!unauthorized && token) {
+      if (!ws || ws.readyState === WebSocket.CLOSED || ws.readyState === WebSocket.CLOSING) {
+        reconnectDelay = 500;
+        connectWs();
+      } else if (isConnected) {
+        acquireWakeLock();
+      }
+    }
+  }
+});
+
+// Fallback user-interaction Wake Lock re-acquisition
+function handleInteractionWakeLock() {
+  if (isConnected && !unauthorized && document.visibilityState === 'visible' && (!wakeLockSentinel || wakeLockSentinel.released)) {
+    acquireWakeLock();
+  }
+}
+document.addEventListener('pointerdown', handleInteractionWakeLock, { passive: true });
+document.addEventListener('keydown', handleInteractionWakeLock, { passive: true });
+
+// --- Boot ---
+if (!token) {
+  handleUnauthorized('Token de segurança ausente. Escaneie o QR Code no computador.');
+} else {
+  disconnected('Conectando…', false);
+  connectWs();
+}
+  </script>
+</body>
+</html>

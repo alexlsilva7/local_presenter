@@ -1,0 +1,139 @@
+{
+  "file": "G:\\DEV\\local_presenter\\design\\local-presenter.figcraft",
+  "images": 0,
+  "missingFonts": [],
+  "name": "local-presenter",
+  "nodes": 1220,
+  "notes": [],
+  "pages": [
+    {
+      "frames": [
+        {
+          "height": 960.0,
+          "id": 2,
+          "name": "01 · Importar apresentação",
+          "type": "FRAME",
+          "width": 1440.0
+        },
+        {
+          "height": 960.0,
+          "id": 64,
+          "name": "02 · Preparar slides",
+          "type": "FRAME",
+          "width": 1440.0
+        },
+        {
+          "height": 960.0,
+          "id": 202,
+          "name": "03 · Apresentador ao vivo",
+          "type": "FRAME",
+          "width": 1440.0
+        },
+        {
+          "height": 960.0,
+          "id": 359,
+          "name": "04 · QR para a turma",
+          "type": "FRAME",
+          "width": 1440.0
+        },
+        {
+          "height": 960.0,
+          "id": 401,
+          "name": "05 · Espectador desktop",
+          "type": "FRAME",
+          "width": 1440.0
+        },
+        {
+          "height": 844.0,
+          "id": 437,
+          "name": "06 · Aluno no celular",
+          "type": "FRAME",
+          "width": 390.0
+        },
+        {
+          "height": 844.0,
+          "id": 482,
+          "name": "07 · Aluno reconectando",
+          "type": "FRAME",
+          "width": 390.0
+        },
+        {
+          "height": 844.0,
+          "id": 529,
+          "name": "08 · Aguardando início",
+          "type": "FRAME",
+          "width": 390.0
+        },
+        {
+          "height": 844.0,
+          "id": 550,
+          "name": "09 · Apresentação encerrada",
+          "type": "FRAME",
+          "width": 390.0
+        },
+        {
+          "height": 960.0,
+          "id": 567,
+          "name": "10 · Sistema visual e componentes",
+          "type": "FRAME",
+          "width": 1440.0
+        },
+        {
+          "height": 960.0,
+          "id": 638,
+          "name": "11 · Apresentador slide anterior",
+          "type": "FRAME",
+          "width": 1440.0
+        },
+        {
+          "height": 960.0,
+          "id": 786,
+          "name": "12 · Apresentador próximo slide",
+          "type": "FRAME",
+          "width": 1440.0
+        },
+        {
+          "height": 960.0,
+          "id": 912,
+          "name": "13 · Apresentador tela preta",
+          "type": "FRAME",
+          "width": 1440.0
+        },
+        {
+          "height": 960.0,
+          "id": 1032,
+          "name": "17 · Apresentador primeiro slide",
+          "type": "FRAME",
+          "width": 1440.0
+        },
+        {
+          "height": 390.0,
+          "id": 1167,
+          "name": "14 · Aluno em tela cheia",
+          "type": "FRAME",
+          "width": 844.0
+        },
+        {
+          "height": 310.0,
+          "id": 1195,
+          "name": "15 · Confirmar encerramento",
+          "type": "FRAME",
+          "width": 520.0
+        },
+        {
+          "height": 960.0,
+          "id": 1202,
+          "name": "16 · Apresentador encerrado",
+          "type": "FRAME",
+          "width": 1440.0
+        }
+      ],
+      "id": 1,
+      "name": "Page 1",
+      "nodes": 1219,
+      "topLevel": 17
+    }
+  ],
+  "styles": 4,
+  "variables": 14
+}

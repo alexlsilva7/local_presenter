@@ -1,0 +1,147 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Apresentaqui · Windows (Debug)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "deviceId": "windows",
+      "flutterMode": "debug"
+    },
+    {
+      "name": "Apresentaqui · Windows (Debug + Atualizar Viewer Web)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "deviceId": "windows",
+      "flutterMode": "debug",
+      "preLaunchTask": "Build Viewer Web (assets/viewer.zip)"
+    },
+    {
+      "name": "Apresentaqui · Windows (Profile)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "deviceId": "windows",
+      "flutterMode": "profile"
+    },
+    {
+      "name": "Apresentaqui · Windows (Release)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "deviceId": "windows",
+      "flutterMode": "release"
+    },
+    {
+      "name": "Apresentaqui · Windows (Release + Atualizar Viewer Web)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "deviceId": "windows",
+      "flutterMode": "release",
+      "preLaunchTask": "Build Viewer Web (assets/viewer.zip)"
+    },
+    {
+      "name": "Apresentaqui · Windows (Debug com PPTX de teste)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "deviceId": "windows",
+      "flutterMode": "debug",
+      "args": [
+        "${workspaceFolder}/test/fixtures/transactions.pptx"
+      ]
+    },
+    {
+      "name": "Apresentaqui · Windows (Debug com PDF de teste)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "deviceId": "windows",
+      "flutterMode": "debug",
+      "args": [
+        "${workspaceFolder}/test/fixtures/sample.pdf"
+      ]
+    },
+    {
+      "name": "Apresentaqui · Windows (Self-Check PDF)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "deviceId": "windows",
+      "flutterMode": "debug",
+      "args": [
+        "--self-check",
+        "${workspaceFolder}/test/fixtures/sample.pdf",
+        "${workspaceFolder}/build/verification/vscode-self-check.json"
+      ]
+    },
+    {
+      "name": "Visualizador Aluno · Chrome (Debug)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_viewer.dart",
+      "deviceId": "chrome",
+      "flutterMode": "debug"
+    },
+    {
+      "name": "Visualizador Aluno · Chrome (Release)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_viewer.dart",
+      "deviceId": "chrome",
+      "flutterMode": "release"
+    },
+    {
+      "name": "Testes · Todos (Unitários e Widget)",
+      "request": "launch",
+      "type": "dart",
+      "program": "test/"
+    },
+    {
+      "name": "Testes · Interação (Dúvidas, Mãos, Enquete e Quadro)",
+      "request": "launch",
+      "type": "dart",
+      "program": "test/classroom_interaction_test.dart"
+    },
+    {
+      "name": "Testes · Servidor LAN e Sincronização",
+      "request": "launch",
+      "type": "dart",
+      "program": "test/server_sync_test.dart"
+    },
+    {
+      "name": "Testes · Projeção 2 Monitores",
+      "request": "launch",
+      "type": "dart",
+      "program": "test/projection_test.dart"
+    },
+    {
+      "name": "Testes · Integração Windows (Fluxo completo)",
+      "request": "launch",
+      "type": "dart",
+      "program": "integration_test/app_flow_test.dart",
+      "deviceId": "windows",
+      "flutterMode": "debug"
+    },
+    {
+      "name": "Testes · Integração Windows (PPTX com etapas)",
+      "request": "launch",
+      "type": "dart",
+      "program": "integration_test/pptx_flow_test.dart",
+      "deviceId": "windows",
+      "flutterMode": "debug"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Apresentaqui · Windows + Visualizador Chrome (Debug)",
+      "configurations": [
+        "Apresentaqui · Windows (Debug)",
+        "Visualizador Aluno · Chrome (Debug)"
+      ]
+    }
+  ]
+}

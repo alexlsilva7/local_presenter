@@ -1,0 +1,199 @@
+{
+  "version": "26.8.2.2",
+  "url": "https://downloadarchive.documentfoundation.org/libreoffice/old/26.8.2.2/win/x86_64/LibreOffice_26.8.2.2_Win_x86-64.msi",
+  "sha256": "ff4b911403b67ee9e6249f820f9782c44bb32c94fdaa45b0da53a8e419e5307a",
+  "fonts": [
+    {
+      "name": "SourceSansPro-Black.ttf",
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-sans/ce77773581f4d454f0fa985c073bb25c721bfcf5/TTF/SourceSansPro-Black.ttf",
+      "target": "share/fonts/truetype/SourceSansPro-Black.ttf",
+      "sha256": "4183f9ae34bd50bde1ee5601302c0d1666638cad52ff2a8886d8c47535be1999"
+    },
+    {
+      "name": "SourceSansPro-BlackIt.ttf",
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-sans/ce77773581f4d454f0fa985c073bb25c721bfcf5/TTF/SourceSansPro-BlackIt.ttf",
+      "target": "share/fonts/truetype/SourceSansPro-BlackIt.ttf",
+      "sha256": "9ed6ca5d09d1651aa2d0d4526d952c73a0aa345ea408cd8b5682712ea4c5ff7c"
+    },
+    {
+      "name": "SourceSansPro-Bold.ttf",
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-sans/ce77773581f4d454f0fa985c073bb25c721bfcf5/TTF/SourceSansPro-Bold.ttf",
+      "target": "share/fonts/truetype/SourceSansPro-Bold.ttf",
+      "sha256": "8d869f2aeac0220984a430120af819fbcb12a88e8ea4ad72aae4c5f6d6a2b985"
+    },
+    {
+      "name": "SourceSansPro-BoldIt.ttf",
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-sans/ce77773581f4d454f0fa985c073bb25c721bfcf5/TTF/SourceSansPro-BoldIt.ttf",
+      "target": "share/fonts/truetype/SourceSansPro-BoldIt.ttf",
+      "sha256": "9cbd037fd721a3eea395675ecabaf10961d76198589a3e71a99a9c73e72ce384"
+    },
+    {
+      "name": "SourceSansPro-ExtraLight.ttf",
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-sans/ce77773581f4d454f0fa985c073bb25c721bfcf5/TTF/SourceSansPro-ExtraLight.ttf",
+      "target": "share/fonts/truetype/SourceSansPro-ExtraLight.ttf",
+      "sha256": "450025292706f57f7d6fda9bf8eb4926628e346f0f001aba3f9fcee846ebdfc6"
+    },
+    {
+      "name": "SourceSansPro-ExtraLightIt.ttf",
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-sans/ce77773581f4d454f0fa985c073bb25c721bfcf5/TTF/SourceSansPro-ExtraLightIt.ttf",
+      "target": "share/fonts/truetype/SourceSansPro-ExtraLightIt.ttf",
+      "sha256": "0c56af5444e329cfc8bf30163df1894004a06fae1fdd8014f274bfe8b272f21e"
+    },
+    {
+      "name": "SourceSansPro-It.ttf",
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-sans/ce77773581f4d454f0fa985c073bb25c721bfcf5/TTF/SourceSansPro-It.ttf",
+      "target": "share/fonts/truetype/SourceSansPro-It.ttf",
+      "sha256": "8fa3fe523cb385c2184e6691821c0431a5189a2a01a708a7b047847e15536b03"
+    },
+    {
+      "name": "SourceSansPro-Light.ttf",
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-sans/ce77773581f4d454f0fa985c073bb25c721bfcf5/TTF/SourceSansPro-Light.ttf",
+      "target": "share/fonts/truetype/SourceSansPro-Light.ttf",
+      "sha256": "ce323db75733028ec2961b442b3368117d4daf724e3217d120f1990da8533fd0"
+    },
+    {
+      "name": "SourceSansPro-LightIt.ttf",
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-sans/ce77773581f4d454f0fa985c073bb25c721bfcf5/TTF/SourceSansPro-LightIt.ttf",
+      "target": "share/fonts/truetype/SourceSansPro-LightIt.ttf",
+      "sha256": "8358a9a3bc57435de6c4310528c7e244c64de6a1cf2a302de7cd83d2099e81d3"
+    },
+    {
+      "name": "SourceSansPro-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-sans/ce77773581f4d454f0fa985c073bb25c721bfcf5/TTF/SourceSansPro-Regular.ttf",
+      "target": "share/fonts/truetype/SourceSansPro-Regular.ttf",
+      "sha256": "c6f835b6a6d942b196e2607bf73a7b086407ae8dbdc928c23a2fb4893ec383f6"
+    },
+    {
+      "name": "SourceSansPro-Semibold.ttf",
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-sans/ce77773581f4d454f0fa985c073bb25c721bfcf5/TTF/SourceSansPro-Semibold.ttf",
+      "target": "share/fonts/truetype/SourceSansPro-Semibold.ttf",
+      "sha256": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df"
+    },
+    {
+      "name": "SourceSansPro-SemiboldIt.ttf",
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-sans/ce77773581f4d454f0fa985c073bb25c721bfcf5/TTF/SourceSansPro-SemiboldIt.ttf",
+      "target": "share/fonts/truetype/SourceSansPro-SemiboldIt.ttf",
+      "sha256": "10adf27bee9b4fe8374fb4d2056fa46a81d6914b652f7a3cd9fe843c5a8279c7"
+    },
+    {
+      "name": "source-sans-OFL.txt",
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-sans/ce77773581f4d454f0fa985c073bb25c721bfcf5/LICENSE.txt",
+      "target": "licenses/source-sans-OFL.txt",
+      "sha256": "e1d1fdcefb57985226c06fa9500d29caacfa2b1f8b8c74db911f13c6cad186a1"
+    },
+    {
+      "name": "Raleway-v4020-Black.otf",
+      "url": "https://raw.githubusercontent.com/impallari/Raleway/6c67ab1f7aa65c442bd2745bb9d4ef1cd7bc01fa/fonts/v4020/Raleway-v4020-Black.otf",
+      "target": "share/fonts/truetype/Raleway-v4020-Black.otf",
+      "sha256": "925eb65ccd7fa0c12d88c52021bd0a5fe9cab790cb3fded77c6504535a18af4a"
+    },
+    {
+      "name": "Raleway-v4020-BlackItalic.otf",
+      "url": "https://raw.githubusercontent.com/impallari/Raleway/6c67ab1f7aa65c442bd2745bb9d4ef1cd7bc01fa/fonts/v4020/Raleway-v4020-BlackItalic.otf",
+      "target": "share/fonts/truetype/Raleway-v4020-BlackItalic.otf",
+      "sha256": "8e2335196c124af2121ef9c7caf0273c2da039c16d2cc39883ee6c2fca71b609"
+    },
+    {
+      "name": "Raleway-v4020-Bold.otf",
+      "url": "https://raw.githubusercontent.com/impallari/Raleway/6c67ab1f7aa65c442bd2745bb9d4ef1cd7bc01fa/fonts/v4020/Raleway-v4020-Bold.otf",
+      "target": "share/fonts/truetype/Raleway-v4020-Bold.otf",
+      "sha256": "aba4cae9651ae6c66fdd4c5ff56d6c7ea4857950265bf680c03e6ce739b5c2f4"
+    },
+    {
+      "name": "Raleway-v4020-BoldItalic.otf",
+      "url": "https://raw.githubusercontent.com/impallari/Raleway/6c67ab1f7aa65c442bd2745bb9d4ef1cd7bc01fa/fonts/v4020/Raleway-v4020-BoldItalic.otf",
+      "target": "share/fonts/truetype/Raleway-v4020-BoldItalic.otf",
+      "sha256": "7adddb51ddf4c603414869219472e1b81d68119e412c3aab4bda5af17188680e"
+    },
+    {
+      "name": "Raleway-v4020-ExtraBold.otf",
+      "url": "https://raw.githubusercontent.com/impallari/Raleway/6c67ab1f7aa65c442bd2745bb9d4ef1cd7bc01fa/fonts/v4020/Raleway-v4020-ExtraBold.otf",
+      "target": "share/fonts/truetype/Raleway-v4020-ExtraBold.otf",
+      "sha256": "50d6d7d13fea359c6bd2e8da1fce5ffca7fe9b3547c78420f25dccd2953c7e9e"
+    },
+    {
+      "name": "Raleway-v4020-ExtraBoldItalic.otf",
+      "url": "https://raw.githubusercontent.com/impallari/Raleway/6c67ab1f7aa65c442bd2745bb9d4ef1cd7bc01fa/fonts/v4020/Raleway-v4020-ExtraBoldItalic.otf",
+      "target": "share/fonts/truetype/Raleway-v4020-ExtraBoldItalic.otf",
+      "sha256": "2a14cc149972ed0cae8ebd3d46202b7cf6c99e233c22869801a2c377b5a98f81"
+    },
+    {
+      "name": "Raleway-v4020-ExtraLight.otf",
+      "url": "https://raw.githubusercontent.com/impallari/Raleway/6c67ab1f7aa65c442bd2745bb9d4ef1cd7bc01fa/fonts/v4020/Raleway-v4020-ExtraLight.otf",
+      "target": "share/fonts/truetype/Raleway-v4020-ExtraLight.otf",
+      "sha256": "fe3c2c4f639e956d8f40cfa73e54c5ced880372b90a0d3627c78f10d45399308"
+    },
+    {
+      "name": "Raleway-v4020-ExtraLightItalic.otf",
+      "url": "https://raw.githubusercontent.com/impallari/Raleway/6c67ab1f7aa65c442bd2745bb9d4ef1cd7bc01fa/fonts/v4020/Raleway-v4020-ExtraLightItalic.otf",
+      "target": "share/fonts/truetype/Raleway-v4020-ExtraLightItalic.otf",
+      "sha256": "f7895208904d4e7163cb413ba5f978241140366c6c758f86917146ebfb124861"
+    },
+    {
+      "name": "Raleway-v4020-Light.otf",
+      "url": "https://raw.githubusercontent.com/impallari/Raleway/6c67ab1f7aa65c442bd2745bb9d4ef1cd7bc01fa/fonts/v4020/Raleway-v4020-Light.otf",
+      "target": "share/fonts/truetype/Raleway-v4020-Light.otf",
+      "sha256": "544ad96b24bc54285436a8e039a6ae3cd1ff9526cdc47f5a54273d73aaced2c7"
+    },
+    {
+      "name": "Raleway-v4020-LightItalic.otf",
+      "url": "https://raw.githubusercontent.com/impallari/Raleway/6c67ab1f7aa65c442bd2745bb9d4ef1cd7bc01fa/fonts/v4020/Raleway-v4020-LightItalic.otf",
+      "target": "share/fonts/truetype/Raleway-v4020-LightItalic.otf",
+      "sha256": "2b2bf4f4bd71281fa3f4f72a0a74458014f3d6830a6e9e5500037760b2d37e68"
+    },
+    {
+      "name": "Raleway-v4020-Medium.otf",
+      "url": "https://raw.githubusercontent.com/impallari/Raleway/6c67ab1f7aa65c442bd2745bb9d4ef1cd7bc01fa/fonts/v4020/Raleway-v4020-Medium.otf",
+      "target": "share/fonts/truetype/Raleway-v4020-Medium.otf",
+      "sha256": "0e012b14bf0aefa335cd9bf740bfdac79cbf008d611b4bbe795cd439e2d67216"
+    },
+    {
+      "name": "Raleway-v4020-MediumItalic.otf",
+      "url": "https://raw.githubusercontent.com/impallari/Raleway/6c67ab1f7aa65c442bd2745bb9d4ef1cd7bc01fa/fonts/v4020/Raleway-v4020-MediumItalic.otf",
+      "target": "share/fonts/truetype/Raleway-v4020-MediumItalic.otf",
+      "sha256": "8d3fe67863ed94c6e006794be4ac61b1d9ccb2ff1dfaacb2094890200f48a597"
+    },
+    {
+      "name": "Raleway-v4020-Regular.otf",
+      "url": "https://raw.githubusercontent.com/impallari/Raleway/6c67ab1f7aa65c442bd2745bb9d4ef1cd7bc01fa/fonts/v4020/Raleway-v4020-Regular.otf",
+      "target": "share/fonts/truetype/Raleway-v4020-Regular.otf",
+      "sha256": "58215461313848b3967b87662c2beabea249445eb64fcd967e88840f6eaf12bb"
+    },
+    {
+      "name": "Raleway-v4020-RegularItalic.otf",
+      "url": "https://raw.githubusercontent.com/impallari/Raleway/6c67ab1f7aa65c442bd2745bb9d4ef1cd7bc01fa/fonts/v4020/Raleway-v4020-RegularItalic.otf",
+      "target": "share/fonts/truetype/Raleway-v4020-RegularItalic.otf",
+      "sha256": "fcee127787a72bbf1c3605c537a5f40c2f76a5c35145d92dcbd82e6163d6a2ef"
+    },
+    {
+      "name": "Raleway-v4020-SemiBold.otf",
+      "url": "https://raw.githubusercontent.com/impallari/Raleway/6c67ab1f7aa65c442bd2745bb9d4ef1cd7bc01fa/fonts/v4020/Raleway-v4020-SemiBold.otf",
+      "target": "share/fonts/truetype/Raleway-v4020-SemiBold.otf",
+      "sha256": "e9cda10da4e8310dba5ffe24897e2caf4a72f7a1c9106dc1aac420df24c2910a"
+    },
+    {
+      "name": "Raleway-v4020-SemiBoldItalic.otf",
+      "url": "https://raw.githubusercontent.com/impallari/Raleway/6c67ab1f7aa65c442bd2745bb9d4ef1cd7bc01fa/fonts/v4020/Raleway-v4020-SemiBoldItalic.otf",
+      "target": "share/fonts/truetype/Raleway-v4020-SemiBoldItalic.otf",
+      "sha256": "17d6dcd1db1959f2fe9c2c62e0f984cd357ab09ea810a97f3ddf6e4befabf3d1"
+    },
+    {
+      "name": "Raleway-v4020-Thin.otf",
+      "url": "https://raw.githubusercontent.com/impallari/Raleway/6c67ab1f7aa65c442bd2745bb9d4ef1cd7bc01fa/fonts/v4020/Raleway-v4020-Thin.otf",
+      "target": "share/fonts/truetype/Raleway-v4020-Thin.otf",
+      "sha256": "1dfac9f32e4fb4d8ad5f1702c5b2857263bebdf8ea0a5716d478a75601a7e250"
+    },
+    {
+      "name": "Raleway-v4020-ThinItalic.otf",
+      "url": "https://raw.githubusercontent.com/impallari/Raleway/6c67ab1f7aa65c442bd2745bb9d4ef1cd7bc01fa/fonts/v4020/Raleway-v4020-ThinItalic.otf",
+      "target": "share/fonts/truetype/Raleway-v4020-ThinItalic.otf",
+      "sha256": "4cccc56865de3393c377a910dd3826fe51744bdfa8bda43684314ae3570ed243"
+    },
+    {
+      "name": "Raleway-OFL.txt",
+      "url": "https://raw.githubusercontent.com/impallari/Raleway/6c67ab1f7aa65c442bd2745bb9d4ef1cd7bc01fa/OFL.txt",
+      "target": "licenses/Raleway-OFL.txt",
+      "sha256": "e588abf45ca2b19c340c4b27349c9b6b6e5e198316fd965128ed9f4422942cbe"
+    }
+  ]
+}

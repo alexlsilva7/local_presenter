@@ -1,0 +1,49 @@
+name: local_presenter
+description: Apresentaqui compartilha slides sincronizados pela rede local.
+publish_to: none
+version: 0.3.0+4
+environment:
+  sdk: '>=3.13.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  archive: ^4.0.7
+  auto_injector: ^2.2.0
+  crypto: ^3.0.8
+  desktop_drop: ^0.8.4
+  desktop_multi_window: 0.3.1
+  screen_retriever: ^0.2.0
+  window_manager:
+    git:
+      url: https://github.com/boyan01/window_manager.git
+      path: packages/window_manager
+      ref: 6fae92d21b4c80ce1b8f71c1190d7970cf722bd4
+  file_selector: ^1.1.0
+  image: ^4.12.0
+  path: ^1.9.1
+  path_provider: ^2.1.5
+  pdfrx: ^2.11.0
+  qr_flutter: ^4.1.0
+  result_dart: ^2.2.0
+  web: ^1.1.1
+  web_socket_channel: ^3.0.3
+  xml: ^7.1.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  integration_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+  assets:
+    - path: assets/remote.html
+      platforms: [windows]
+    - path: assets/viewer.zip
+      platforms: [windows]
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter.ttf

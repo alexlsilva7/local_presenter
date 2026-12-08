@@ -1,0 +1,15 @@
+{
+  "dart.flutterSdkPath": "C:/Users/alexl/fvm/versions/3.47.5",
+  "files.watcherExclude": {
+    "**/build/**": true,
+    "**/dist/**": true,
+    "**/.dart_tool/**": true,
+    "**/scripts/browser/node_modules/**": true
+  },
+  "search.exclude": {
+    "**/build": true,
+    "**/dist": true,
+    "**/.dart_tool": true,
+    "**/scripts/browser/node_modules": true
+  }
+}

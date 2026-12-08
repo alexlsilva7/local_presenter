@@ -1,0 +1,17 @@
+{
+  "tool": "FigCraft 0.15.0",
+  "frames": 17,
+  "nodes": 1220,
+  "missingFonts": [],
+  "importNotes": [],
+  "qrDecoded": "http://192.168.1.20:8080/",
+  "qrExpected": "http://192.168.1.20:8080/",
+  "contrasts": {
+    "primary_button": 7.82,
+    "primary_text": 12.93,
+    "secondary_text": 4.87,
+    "viewer_secondary": 9.52,
+    "viewer_button": 13.73,
+    "danger_button": 5.44
+  }
+}

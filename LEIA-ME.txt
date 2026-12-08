@@ -1,0 +1,118 @@
+APRESENTAQUI — VERSÃO 0.2.0
+
+1. Extraia todo o arquivo ZIP para uma pasta do computador Windows.
+2. Abra apresentaqui.exe. Mantenha os outros arquivos e a pasta data ao lado dele.
+3. Clique em Abrir arquivo, arraste um PPTX, PDF ou imagens PNG/JPG, ou abra
+   um item em Arquivos recentes. Também é possível carregar o exemplo.
+4. O painel abre no primeiro slide. Em PDFs, a primeira página permite
+   apresentar enquanto as demais são preparadas. Use Reorganizar slides
+   para alterar a ordem e ampliar as prévias.
+5. Clique em Iniciar compartilhamento para ver o QR Code e o endereço no painel.
+   Os alunos na mesma rede entram diretamente no slide atual.
+6. Clique em Voltar à apresentação para retomar os controles. Clique no
+   endereço para copiá-lo ou use Q para abrir e fechar o QR no painel.
+7. Use Abrir QR em outra janela para ver o código em tamanho grande.
+   Nessa janela, Espaço troca de monitor e Esc fecha. O monitor escolhido
+   será usado na próxima vez se estiver conectado.
+
+TEMA VISUAL
+Abra Configurações → Aparência e escolha uma opção no seletor Tema visual.
+Índigo e ciano é o padrão.
+O tema é salvo no computador e acompanha a apresentação nas telas conectadas.
+Ative Modo sala escura para reduzir o brilho do painel do professor.
+
+NAVEGAÇÃO DOS ALUNOS
+Com o compartilhamento ativo, escolha Somente ao vivo, Revisar até onde a aula chegou
+ou Navegação livre em Configurações → Alunos. Nos dois modos que permitem
+revisão, Voltar ao vivo retoma o acompanhamento automático.
+
+DOIS MONITORES
+Conecte outro monitor ou projetor e selecione Estender no Windows (Win + P).
+Clique no ícone de projeção no cabeçalho, escolha o monitor e clique em
+Ativar projeção. O telão pode mostrar os slides antes de compartilhar.
+Ao iniciar o compartilhamento com a projeção ativa, o QR abre em tela cheia.
+Com o compartilhamento ativo, escolha Mostrar QR no telão para exibir o código
+no canto inferior direito do slide. A tela preta também oculta o código.
+Setas, Page Up/Page Down, espaço e B funcionam nas duas janelas.
+Esc na projeção fecha apenas essa janela. Ao encerrar a aula, ela fica preta.
+Se desconectar o monitor, reconecte e clique em Ativar projeção no gerenciamento.
+
+O endereço abre diretamente a apresentação, sem conta, sala ou código.
+O site funciona na rede local sem precisar de internet.
+PowerPoint e Google Slides podem ser exportados em PDF antes da importação.
+
+ATALHOS
+Seta esquerda / direita: slide anterior / próximo.
+B: ativar ou desativar tela preta.
+Q abre e fecha o QR no painel do apresentador.
+Shift+Q mostra ou oculta o QR no canto do telão.
+K alterna o laser no painel. Mova o mouse sobre a imagem para apontar.
+Segure o botão principal e arraste para deixar um rastro temporário.
+Use a engrenagem ao lado de Laser para trocar a tecla ou escolher um botão do mouse.
+No mesmo painel, escolha o formato, a cor e o tamanho. A prévia mostra o
+resultado em fundo claro e escuro.
+
+ANOTAÇÕES
+R: retângulo. O: elipse. A: seta. L: linha. P: caneta.
+T insere texto ao clicar. E ativa a borracha. V volta ao cursor.
+H ativa o marca-texto. S ativa o holofote.
+Ctrl+Z desfaz a última edição da etapa. Ctrl+Shift+Z refaz.
+As marcas aparecem no telão e nos navegadores durante a apresentação.
+
+QUADRO BRANCO E AULA ANOTADA
+Abra um quadro avulso na tela inicial ou alterne com W durante a aula.
+Na barra de anotações, escolha fundo e página, crie páginas e cole uma
+imagem com Ctrl+V. Use Tamanho do texto para ajustar textos do quadro.
+No diálogo Encerrar apresentação, use Exportar aula em PNG para salvar
+os slides, as etapas e as páginas do quadro em uma pasta.
+
+FERRAMENTAS DA TURMA
+Use o mural, a enquete rápida e o timer de atividade no painel do professor.
+O controle pelo celular permite trocar páginas do quadro, usar o laser ou
+holofote e controlar o timer e a enquete. O cronômetro da aula e a meta
+de duração são os mesmos no computador e no celular.
+Os alunos podem favoritar slides, escrever notas pessoais e baixar o slide
+anotado em PNG quando o professor permite.
+
+ZOOM DO ESPECTADOR
+No navegador, use a pinça para ampliar e arraste para percorrer a imagem.
+Com o slide em foco, use + e − para ajustar o zoom e 0 para restaurar.
+No celular, toque em Ajustar na pílula de zoom para restaurar o enquadramento.
+No tamanho original, deslize para trocar de slide quando a navegação estiver
+liberada. Você também pode clicar ou tocar na borda direita do slide para
+avançar e na esquerda para voltar. Toque em Ao vivo quando o ponto estiver
+cinza para voltar ao professor.
+No celular, a tela cheia pede a orientação horizontal ao navegador. Se ele
+bloquear a rotação automática, vire o aparelho manualmente.
+
+REDE
+Use Configurações → Rede para escolher Wi-Fi ou Ethernet.
+O aplicativo tenta as portas 8080 a 8089 e mostra o endereço que conseguiu usar.
+Se o site não abrir, verifique se o Firewall do Windows permite este aplicativo
+na rede privada. Redes de convidados podem impedir comunicação entre alunos
+e o computador do apresentador.
+
+Encerrar apresentação mantém uma mensagem de encerramento no site.
+Se você usou apenas o controle remoto, encerrar também desliga o servidor.
+Parar compartilhamento ou fechar o aplicativo torna o site indisponível.
+
+COMPONENTES DE TERCEIROS
+Flutter/Dart e bibliotecas: avisos incluídos em data/flutter_assets/NOTICES.Z.
+Fonte Inter: licença SIL Open Font License em licenses/Inter-OFL.txt.
+Este pacote inclui o runtime redistribuível Microsoft Visual C++ x64 e PDFium.
+
+PPTX COM ETAPAS
+O aplicativo importa PPTX diretamente e preserva etapas compatíveis de
+aparecer, desaparecer, esmaecer e revelar parágrafos por clique.
+As transições entre slides são ignoradas.
+As setas percorrem as etapas antes de mudar de slide. Voltar no início de um slide
+abre a última etapa do slide anterior. Escolher uma miniatura abre a etapa inicial.
+
+Se houver efeitos incompatíveis, confira o diagnóstico. "Importar versão estática"
+remove as etapas somente depois da sua escolha. Movimentos, zoom, transições,
+áudio e vídeo não são reproduzidos nesta versão.
+
+Não é necessário instalar Office ou LibreOffice. A pasta runtime/libreoffice,
+as fontes privadas e suas licenças acompanham o aplicativo e devem permanecer no
+pacote. A conversão funciona offline e pode levar alguns minutos. Cancelar mantém
+a apresentação anterior. O arquivo original permanece intacto.

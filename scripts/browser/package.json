@@ -1,0 +1,7 @@
+{
+  "name": "local-presenter-browser-verification",
+  "private": true,
+  "devDependencies": {
+    "playwright": "1.64.1"
+  }
+}

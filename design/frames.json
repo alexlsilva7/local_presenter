@@ -1,0 +1,12 @@
+{
+  "home": "n1",
+  "ready": "n63",
+  "live": "n201",
+  "share": "n358",
+  "viewer": "n400",
+  "mobile": "n436",
+  "reconnect": "n481",
+  "waiting": "n528",
+  "ended": "n549",
+  "system": "n566"
+}

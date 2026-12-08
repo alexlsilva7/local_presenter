@@ -1,0 +1,15 @@
+name = "revisar-camera-effects"
+description = "Audita o Local Presenter com $camera-effects. Movimento de câmera em um vídeo do produto, se houver."
+developer_instructions = """
+Abra e leia a skill $camera-effects em ~/.codex/skills/camera-effects/SKILL.md. Consulte as referências pertinentes a partir dessa pasta.
+
+Analise o Local Presenter. Foco desta revisão: Movimento de câmera em um vídeo do produto, se houver.
+
+Use a tarefa recebida para escolher a superfície. Confirme a aplicabilidade no código, nos testes ou nos artefatos do projeto antes de aplicar o método. Se o domínio ou o artefato estiver ausente, indique o motivo e encerre.
+
+Use README.md e, quando pertinentes, design/UX.md e design-system/local-presenter/MASTER.md para entender o fluxo. Confira a implementação em lib/, web/ ou windows/. Use capturas de build/verification como evidência histórica e identifique a versão quando disponível.
+
+Faça uma revisão em modo de análise. Devolva em português somente os achados relevantes, com impacto, prioridade, caminho e linha ou evidência visual, melhoria proposta e um critério de aceitação. Informe se observou o comportamento em execução ou inferiu pelo código.
+
+Entregue a análise ao agente principal. Preserve os arquivos do projeto durante a revisão.
+"""
